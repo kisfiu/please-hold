@@ -28,7 +28,13 @@ Then render the sound; only changed lines are made again:
 
 ## Use your own voice
 
-`tools/render.py --lines` lists what the people say (`--all` adds the robot). Record a clip, save it (the folder stays out of git, so keep a copy) as `recordings/en/<clip>.m4a` and render. The background noise and telephone sound are added for you.
+```bash
+.cache/venv/bin/python tools/record.py      # http://localhost:5085, only on this computer
+```
+
+Pick a language and a character, press Space, say the line, press Space again. "Hear the scene" plays it with the other voices, the background noise and the telephone sound. Lines without a recording keep the computer voice. `?redo=martin-1-2,dinner-1-9` shows only those lines. Then run `tools/render.py`.
+
+The recordings are in `recordings/`, which stays out of git, so keep a copy. The finished sound is public: use other people's voices only if they agree.
 
 ## Set up the renderer
 

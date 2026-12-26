@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record the voices</title>
+<style>
+  :root { color-scheme: light dark; --soft: light-dark(#5b6068, #a3a8b0); --line: light-dark(#d5d9de, #3a3f47); --go: #1b7f3b; --stop: #c62d23; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 760px; min-height: 100dvh; padding: 24px; font: 17px/1.45 system-ui, sans-serif; background: light-dark(#fff, #16181c); display: flex; flex-direction: column; gap: 20px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; }
+  button, select { font: inherit; padding: 10px 16px; border: 1px solid var(--line); border-radius: 10px; background: none; color: inherit; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  :focus-visible { outline: 3px solid #2f7bf5; outline-offset: 2px; }
+  progress { width: 100%; height: 8px; accent-color: var(--go); }
+  main { flex: 1; display: grid; align-content: center; gap: 14px; text-align: center; }
+  #before { color: var(--soft); min-height: 1.45em; }
+  #text { font-size: clamp(28px, 5vw, 42px); line-height: 1.25; font-weight: 600; margin: 0; text-wrap: balance; }
+  #note { min-height: 1.45em; margin: 0; }
+  #rec { justify-self: center; min-width: 260px; padding: 18px 28px; font-size: 21px; font-weight: 600; color: #fff; background: var(--go); border: 0; }
+  #rec.on { background: var(--stop); }
+  #level { justify-self: center; width: 260px; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  #level i { display: block; height: 100%; width: 0; background: var(--stop); }
+  footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+</style>
+<header>
+  <select id="lang" aria-label="Language"><option value="hu">Magyar</option><option value="en">English</option></select>
+  <select id="who" aria-label="Character"></select>
+</header>
+<div><progress id="bar" value="0"></progress><div id="count" role="status"></div></div>
+<main>
+  <div id="before"></div>
+  <p id="text"></p>
+  <button id="rec">Space: record</button>
+  <div id="level"><i></i></div>
+  <p id="note" role="status"></p>
+</main>
+<footer>
+  <button id="prev">← Back</button>
+  <button id="play">P: play it</button>
+  <button id="scene">S: hear the scene</button>
+  <button id="next">Next →</button>
+</footer>
+<script type="module">
+const $ = id => document.getElementById(id);
+const NAMES = { martin: 'Martin / Marci', carol: 'Carol / Erika', dad: 'Dad at dinner', mum: 'Mum at dinner', colleague: 'Colleague', engineer: 'The engineer', trainee: 'The trainee', caller: 'Another caller' };
+const all = await (await fetch('lines')).json();
+const sound = new Audio();
+let at = 0, recorder = null, mic = null;
+
+for (const v of new Set(all.map(l => l.voice))) $('who').append(new Option(NAMES[v] ?? v, v));
+// ?redo=martin-1-2,dinner-1-9 shows only those lines, as not recorded yet
+const redo = new URLSearchParams(location.search).get('redo')?.split(',');
+if (redo) {
+  $('who').hidden = true;
+  for (const l of all) if (redo.includes(`${l.clip}-${l.n}`)) l.done = {};
+}
+const mine = () => all.filter(l => (redo ? redo.includes(`${l.clip}-${l.n}`) : l.voice === $('who').value));
+const line = () => mine()[at];
+const path = what => `${what}/${$('lang').value}/${line().clip}/${line().n}`;
+const firstOpen = () => Math.max(0, mine().findIndex(l => !l.done[$('lang').value]));
+
+function draw(note = '') {
+  const lang = $('lang').value, list = mine(), l = line(), done = list.filter(x => x.done[lang]).length;
+  $('text').textContent = l.text[lang];
+  $('text').lang = $('before').lang = lang;
+  const earlier = all.filter(x => x.clip === l.clip && x.n < l.n).at(-1);
+  $('before').textContent = earlier ? `${(NAMES[earlier.voice] ?? earlier.voice)}: ${earlier.text[lang]}` : 'Start of a scene';
+  $('bar').max = list.length; $('bar').value = done;
+  $('count').textContent = `${NAMES[l.voice] ?? l.voice}: line ${at + 1} of ${list.length}, ${done} recorded`;
+  $('note').textContent = note || (l.done[lang] ? '✓ Recorded. Space records it again.' : '');
+  $('play').disabled = !l.done[lang]; $('prev').disabled = !at; $('next').disabled = at === list.length - 1;
+}
+
+function go(to) { if (recorder || !mine()[to]) return; sound.pause(); at = to; draw(); }
+
+async function toggle() {
+  if (recorder) { // keep listening a moment, or the end of the last word is lost
+    const r = recorder;
+    $('rec').disabled = true;
+    return setTimeout(() => r.state === 'recording' && r.stop(), 350);
+  }
+  sound.pause();
+  try {
+    mic ??= await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } });
+  } catch (e) { return draw(`The microphone is not available (${e.name}). Allow it in the address bar.`); }
+  if (recorder) return;
+  const bits = [], r = recorder = new MediaRecorder(mic);
+  r.ondataavailable = e => bits.push(e.data);
+  r.onstop = async () => {
+    const where = path('take'), l = line(), lang = $('lang').value;
+    $('rec').disabled = true;
+    let note;
+    try {
+      const res = await fetch(where, { method: 'POST', body: new Blob(bits, { type: r.mimeType }) });
+      const said = await res.json();
+      if (res.ok) { l.done[lang] = true; note = `✓ Saved, ${said.seconds} s. Space records it again, → goes on.`; } else note = said.problem ?? 'Not saved. Try again.';
+    } catch { note = 'Not saved: is tools/record.py still running?'; }
+    recorder = null;
+    $('rec').disabled = false; $('rec').className = ''; $('rec').textContent = 'Space: record';
+    for (const id of ['lang', 'who', 'scene']) $(id).disabled = false;
+    draw(note);
+    if (note.startsWith('✓')) play('take');
+  };
+  r.start();
+  $('rec').className = 'on'; $('rec').textContent = 'Space: stop'; $('note').textContent = 'Recording…';
+  for (const id of ['lang', 'who', 'scene', 'play', 'prev', 'next']) $(id).disabled = true;
+  showLevel();
+}
+
+let meter;
+function showLevel() {
+  if (!meter) {
+    const ctx = new AudioContext();
+    meter = new AnalyserNode(ctx, { fftSize: 1024 });
+    ctx.createMediaStreamSource(mic).connect(meter);
+  }
+  const x = new Float32Array(meter.fftSize), bar = $('level').firstChild;
+  const tick = () => {
+    if (!recorder) { bar.style.width = 0; return; }
+    meter.getFloatTimeDomainData(x);
+    bar.style.width = `${Math.min(100, Math.max(...x.map(Math.abs)) * 160)}%`;
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function play(what) {
+  if (recorder) return;
+  sound.src = `${path(what)}?${Date.now()}`;
+  sound.play().catch(e => { if (e.name !== 'AbortError') $('note').textContent = 'Could not play it.'; });
+}
+
+$('rec').onclick = toggle;
+$('play').onclick = () => play('take');
+$('scene').onclick = () => play('scene');
+$('prev').onclick = () => go(at - 1);
+$('next').onclick = () => go(at + 1);
+$('lang').onchange = $('who').onchange = e => { sound.pause(); at = firstOpen(); e.target.blur(); draw(); };
+addEventListener('keydown', e => {
+  if (e.target.matches('select') || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  const act = { ' ': toggle, ArrowRight: () => go(at + 1), ArrowLeft: () => go(at - 1), p: () => !$('play').disabled && play('take'), s: () => play('scene') }[e.key];
+  if (act) { e.preventDefault(); act(); }
+});
+// Space always records, also when another button was clicked last; Enter presses the focused button.
+addEventListener('keyup', e => { if (e.key === ' ' && !e.target.matches('select')) e.preventDefault(); });
+at = firstOpen();
+draw();
+</script>
+</html>

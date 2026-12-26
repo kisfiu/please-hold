@@ -1,10 +1,10 @@
 """Turn script.json into audio/<lang>/<clip>.mp3 and audio/music/<track>.mp3.
 
     .cache/venv/bin/python tools/render.py            render what changed
-    .cache/venv/bin/python tools/render.py --lines    print the lines people say, to record them
-    .cache/venv/bin/python tools/render.py --all      print every line, the robot's too, to read and correct
+    .cache/venv/bin/python tools/render.py --lines    print every line, to read and correct
 
-A file recordings/<lang>/<clip>.<m4a|mp3|wav> replaces the computer voices of that clip.
+A file recordings/<lang>/<clip>-<n>.<any sound format> replaces the computer voice in line n of that clip.
+tools/record.py makes them.
 """
 import hashlib
 import json
@@ -170,8 +170,8 @@ def lowpass(x, hz):
 
 
 # ---------- clips ----------
-def decode(path):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+def decode(path, filters="anull"):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-af", filters, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, np.float32)
 
@@ -192,20 +192,47 @@ FX = {
 }
 
 
-def recording(lang, clip):
-    return next((p for p in sorted((ROOT / "recordings" / lang).glob(f"{clip}.*")) if p.suffix in {".m4a", ".mp3", ".wav"}), None)
+def recording(lang, clip, n):
+    return next((p for p in (ROOT / "recordings" / lang).glob(f"{clip}-{n}.*") if p.suffix != ".part"), None)
+
+
+def lines(clip):
+    """(number, part) of everything that is said in a clip."""
+    return list(enumerate((p for p in clip["parts"] if "voice" in p), 1))
+
+
+def take_audio(path):
+    """A recording as loud as the computer voices, without the silence and the key clicks around it."""
+    x = decode(path, "highpass=f=80,afftdn=nr=10")
+    x = x / (loudness(x) or 1) * 0.12
+    frame = SR // 50
+    level = np.sqrt((x[:len(x) // frame * frame].reshape(-1, frame) ** 2).mean(axis=1))
+    loud = np.flatnonzero(level > 0.04)
+    if not len(loud):
+        return x[:0]
+    # From the first and last loud moment, take in the softer sounds joined to them. A click stands apart.
+    soft = np.flatnonzero(level > 0.006)
+    first, last = loud[0], loud[-1]
+    for i in soft[soft < first][::-1]:
+        if first - i <= 4:
+            first = i
+    for i in soft[soft > last]:
+        if i - last <= 6:
+            last = i
+    x = x[max(0, first - 2) * frame:(last + 3) * frame].copy()
+    fade = np.linspace(0, 1, frame // 2)
+    x[:len(fade)] *= fade
+    x[-len(fade):] *= fade[::-1]
+    return x
 
 
 def clip_audio(lang, name, clip):
-    take = recording(lang, name)
-    if take:
-        x = decode(take)
-        x = x / (loudness(x) or 1) * 0.12
-    else:
-        x = np.concatenate([
-            silence(p["gap"]) if "gap" in p else sfx(p["sfx"]) if "sfx" in p
-            else speak(p.get("lang", lang), p["voice"], p[p.get("lang", lang)])
-            for p in clip["parts"]])
+    takes = {id(p): take for n, p in lines(clip) if (take := recording(lang, name, n))}
+    x = np.concatenate([
+        silence(p["gap"]) if "gap" in p else sfx(p["sfx"]) if "sfx" in p
+        else take_audio(takes[id(p)]) if id(p) in takes
+        else speak(p.get("lang", lang), p["voice"], p[p.get("lang", lang)])
+        for p in clip["parts"]])
     if "bed" in clip:
         x = x + np.resize(bed(clip["bed"], lang), len(x))
     return x
@@ -233,8 +260,8 @@ def jobs():
                 continue
             if not is_ready(lang, clip):
                 sys.exit(f"{name}: a line has no {lang} text")
-            take = recording(lang, name)
-            stamp = json.dumps([clip, SCRIPT["voices"], code, take and take.stat().st_mtime])
+            takes = [str(p) + str(p.stat().st_mtime) for n, _ in lines(clip) if (p := recording(lang, name, n))]
+            stamp = json.dumps([clip, SCRIPT["voices"], code, takes])
             yield f"{lang}/{name}", hashlib.sha1(stamp.encode()).hexdigest(), lambda out, a=(lang, name, clip): encode(
                 clip_audio(*a), out, FX[a[2].get("fx")])
     for track in SCRIPT["music"]:
@@ -281,14 +308,10 @@ def elise():
 
 
 def main():
-    if "--lines" in sys.argv or "--all" in sys.argv:
-        quiet = set() if "--all" in sys.argv else ROBOTS
+    if "--lines" in sys.argv:
         for name, clip in SCRIPT["clips"].items():
-            said = [p for p in clip["parts"] if "voice" in p and p["voice"] not in quiet]
-            if said:
-                print(f"\n{name}  (save as recordings/<en or hu>/{name}.m4a)")
-                for p in said:
-                    print("  " + p["voice"].upper(), *(f"\n    {lang}: {p[lang]}" for lang in ("en", "hu") if lang in p))
+            for n, p in lines(clip):
+                print(f"\n{name}-{n}  {p['voice']}", *(f"\n    {lang}: {p[lang]}" for lang in ("en", "hu") if lang in p), sep="")
         return
     seen_path = CACHE / "rendered.json"
     seen = json.loads(seen_path.read_text()) if seen_path.exists() else {}
