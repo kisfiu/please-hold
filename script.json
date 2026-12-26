@@ -1,0 +1,1305 @@
+{
+ "music": [
+  { "file": "local-forecast", "title": "Local Forecast - Elevator" },
+  { "file": "lobby-time", "title": "Lobby Time" },
+  { "file": "bossa-antigua", "title": "Bossa Antigua" },
+  { "file": "elise", "title": "Für Elise, first nine notes" }
+ ],
+ "wear": [ 480, 1200 ],
+ "voices": {
+  "robot": {
+   "en": [ "bf_emma", 0.95, 1 ],
+   "hu": [ "anna", 1, 1 ]
+  },
+  "lift": {
+   "en": [ "bf_isabella", 0.85, 1 ],
+   "hu": [ "berta", 0.9, 1 ]
+  },
+  "martin": {
+   "en": [ "bm_george", 1, 1 ],
+   "hu": [ "imre", 1, 1.06 ]
+  },
+  "carol": {
+   "en": [ "bf_alice", 1.05, 1 ],
+   "hu": [ "berta", 1.08, 1.07 ]
+  },
+  "dad": {
+   "en": [ "bm_lewis", 1, 1 ],
+   "hu": [ "imre", 0.92, 0.9 ]
+  },
+  "mum": {
+   "en": [ "bf_lily", 1.05, 1 ],
+   "hu": [ "anna", 1.05, 0.93 ]
+  },
+  "colleague": {
+   "en": [ "bm_daniel", 1.1, 1 ],
+   "hu": [ "imre", 1.1, 1.14 ]
+  },
+  "engineer": {
+   "en": [ "bm_fable", 1, 1 ],
+   "hu": [ "imre", 1, 0.97 ]
+  },
+  "trainee": {
+   "en": [ "af_sarah", 1.05, 1 ],
+   "hu": [ "anna", 1.08, 1.13 ]
+  },
+  "caller": {
+   "en": [ "am_onyx", 0.95, 1 ],
+   "hu": [ "imre", 0.92, 0.83 ]
+  }
+ },
+ "numbers": {
+  "en": [ "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven", "twenty-eight", "twenty-nine", "thirty" ],
+  "hu": [ "nulla", "egy", "kettő", "három", "négy", "öt", "hat", "hét", "nyolc", "kilenc", "tíz", "tizenegy", "tizenkettő", "tizenhárom", "tizennégy", "tizenöt", "tizenhat", "tizenhét", "tizennyolc", "tizenkilenc", "húsz", "huszonegy", "huszonkettő", "huszonhárom", "huszonnégy", "huszonöt", "huszonhat", "huszonhét", "huszonnyolc", "huszonkilenc", "harminc" ]
+ },
+ "clips": {
+  "ring": {
+   "parts": [
+    { "sfx": "ring" }
+   ]
+  },
+  "pickup": {
+   "parts": [
+    { "sfx": "click" }
+   ]
+  },
+  "lang": {
+   "only": "en",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.5 },
+    { "voice": "robot", "en": "Hello, and thank you for calling Half Landing Lifts. For English, press 1." },
+    { "gap": 0.3 },
+    { "voice": "robot", "lang": "hu", "hu": "Magyar nyelvű ügyintézéshez nyomja meg a kettes gombot." }
+   ]
+  },
+  "lang-silent": {
+   "only": "en",
+   "parts": [
+    { "voice": "robot", "en": "You have not pressed anything. We will take that as English." }
+   ]
+  },
+  "lang-other": {
+   "only": "en",
+   "parts": [
+    { "voice": "robot", "en": "Thank you. We do not know what language that is, so we will use English." }
+   ]
+  },
+  "welcome": {
+   "parts": [
+    { "voice": "robot", "en": "If you are stuck between two floors, please stay where you are.", "hu": "Üdvözli Önt a Félemelet Liftügyelet. Ha két emelet között rekedt, kérjük, maradjon ott, ahol van." },
+    { "gap": 0.6 },
+    { "voice": "robot", "en": "All our engineers are currently in other lifts. Please hold, and somebody will come up to you. Or down.", "hu": "Minden szerelőnk éppen egy másik liftben tartózkodik. Kérjük, tartsa a vonalat, és valaki hamarosan felmegy Önhöz. Vagy le." },
+    { "gap": 0.5 },
+    { "voice": "robot", "en": "This call may be recorded, and played back to you while you wait.", "hu": "A beszélgetést rögzíthetjük, és várakozás közben visszajátszhatjuk Önnek." }
+   ]
+  },
+  "queue-down": {
+   "parts": [
+    { "voice": "robot", "en": "Good news. You have moved. You are now number", "hu": "Jó hírünk van. Haladt a sor. Az Ön helye a sorban:" }
+   ]
+  },
+  "queue-up": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you for holding. Please note that the queue goes up as well as down. You are now number", "hu": "Köszönjük a türelmét. Felhívjuk a figyelmét, hogy a sor nemcsak lefelé, hanem felfelé is közlekedik. Az Ön helye a sorban:" }
+   ]
+  },
+  "queue-tail": {
+   "parts": [
+    { "voice": "robot", "en": "in the queue.", "hu": "Köszönjük, hogy vár." }
+   ]
+  },
+  "swap-ask": {
+   "parts": [
+    { "voice": "robot", "en": "Another caller would like to swap places with you. To accept, press 1. To refuse, press 2.", "hu": "Egy másik hívónk szívesen helyet cserélne Önnel. Ha elfogadja, nyomja meg az egyest. Ha nem, a kettest." }
+   ]
+  },
+  "swap-yes": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. They are very happy. You are now number", "hu": "Köszönjük. A másik hívónk nagyon örül. Az Ön helye a sorban:" }
+   ]
+  },
+  "swap-no": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. They heard that.", "hu": "Köszönjük. Ezt ő is hallotta." }
+   ]
+  },
+  "swap-silent": {
+   "parts": [
+    { "voice": "robot", "en": "They have taken that as a yes. You are now number", "hu": "A másik hívónk szerint a hallgatás beleegyezés. Az Ön helye a sorban:" }
+   ]
+  },
+  "floors": {
+   "parts": [
+    { "voice": "robot", "en": "Your estimated waiting time is now", "hu": "A várható várakozási idő jelenleg" }
+   ]
+  },
+  "floors-tail": {
+   "parts": [
+    { "voice": "robot", "en": "floors.", "hu": "emelet." }
+   ]
+  },
+  "ref-give": {
+   "parts": [
+    { "voice": "robot", "en": "Here is your reference number. You will need it later. We will say it once.", "hu": "Most bemondjuk az ügyszámát. Később szüksége lesz rá. Csak egyszer mondjuk el." }
+   ]
+  },
+  "ref-given": {
+   "parts": [
+    { "gap": 0.8 },
+    { "voice": "robot", "en": "We hope you had a pen.", "hu": "Reméljük, volt Önnél toll." }
+   ]
+  },
+  "ref-ask": {
+   "parts": [
+    { "voice": "robot", "en": "An engineer is ready to speak to you. To connect, please type your nine digit reference number now.", "hu": "Egyik szerelőnk most tud Önnel beszélni. A kapcsoláshoz kérjük, adja meg a kilenc számjegyű ügyszámát." }
+   ]
+  },
+  "typed": {
+   "parts": [
+    { "voice": "robot", "en": "You typed", "hu": "Ön ezt írta be:" }
+   ]
+  },
+  "ref-wrong": {
+   "parts": [
+    { "gap": 0.6 },
+    { "voice": "robot", "en": "That is a lovely number. It belongs to somebody else. We have connected them instead.", "hu": "Nagyon szép szám. Sajnos valaki másé. Ön helyett őt kapcsoltuk." }
+   ]
+  },
+  "ref-right": {
+   "parts": [
+    { "voice": "robot", "en": "That is correct. Well done. Nobody has ever got this far, so there is nothing here. Your new reference number is", "hu": "Helyes. Gratulálunk. Idáig még senki nem jutott el, ezért itt nincs semmi. Az új ügyszáma:" }
+   ]
+  },
+  "ref-silent": {
+   "parts": [
+    { "voice": "robot", "en": "Nothing? That is all right. The engineer has gone down to get a sandwich.", "hu": "Semmi? Nem baj. A szerelő közben lement egy szendvicsért." }
+   ]
+  },
+  "menu-list": {
+   "parts": [
+    { "voice": "robot", "en": "Please listen carefully, because our menu has changed since you called.", "hu": "Kérjük, figyelmesen hallgassa végig a menüt, mert megváltozott, amióta Ön felhívott minket." },
+    { "gap": 0.5 },
+    { "voice": "robot", "en": "If your lift goes up, but not down, press 1.", "hu": "Ha a lift felfelé megy, de lefelé nem, nyomja meg az egyest." },
+    { "gap": 0.3 },
+    { "voice": "robot", "en": "If it goes down, but not up, press 2.", "hu": "Ha lefelé megy, de felfelé nem, a kettest." },
+    { "gap": 0.3 },
+    { "voice": "robot", "en": "If the lift is fine, and it is the building that moves, press 3.", "hu": "Ha a lifttel nincs baj, csak a ház mozog, a hármast." },
+    { "gap": 0.3 },
+    { "voice": "robot", "en": "If you are calling from inside the lift, press 4.", "hu": "Ha a liftből telefonál, a négyest." },
+    { "gap": 0.3 },
+    { "voice": "robot", "en": "If you are calling about the mirror, press 5.", "hu": "Ha a tükör miatt hív, az ötöst." },
+    { "gap": 0.3 },
+    { "voice": "robot", "en": "If you are calling about the smell, press 6.", "hu": "Ha a szag miatt hív, a hatost." },
+    { "gap": 0.3 },
+    { "voice": "robot", "en": "If somebody has pressed all the buttons, press 7.", "hu": "Ha valaki az összes gombot megnyomta, a hetest." },
+    { "gap": 0.3 },
+    { "voice": "robot", "en": "If that was you, press 8.", "hu": "Ha Ön volt az, a nyolcast." },
+    { "gap": 0.6 },
+    { "voice": "robot", "en": "To hear all of this again, press 9.", "hu": "Ha mindezt még egyszer meghallgatná, a kilencest." }
+   ]
+  },
+  "menu-inside": {
+   "parts": [
+    { "voice": "lift", "en": "Thank you. Which floor would you like?", "hu": "Köszönjük. Hányadik emeletre szeretne menni?" }
+   ]
+  },
+  "menu-inside-go": {
+   "parts": [
+    { "sfx": "ding" },
+    { "gap": 0.4 },
+    { "voice": "lift", "en": "Floor", "hu": "A kért emelet:" }
+   ]
+  },
+  "menu-inside-end": {
+   "parts": [
+    { "gap": 0.8 },
+    { "voice": "lift", "en": "Doors closing. The journey takes about forty minutes.", "hu": "Az ajtók záródnak. A menetidő körülbelül negyven perc." }
+   ]
+  },
+  "menu-mirror": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. The mirror team can see that you are waiting.", "hu": "Köszönjük. A tükörért felelős kollégáink látják, hogy Ön vár." }
+   ]
+  },
+  "menu-smell": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. We know. Everybody on the fourth floor knows.", "hu": "Köszönjük. Tudunk róla. A negyediken mindenki tud róla." }
+   ]
+  },
+  "menu-buttons": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. In that case this call will now stop at every department.", "hu": "Köszönjük. Ebben az esetben a hívása mostantól minden osztályon megáll." }
+   ]
+  },
+  "menu-other": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. That is the option most callers choose. Most of them are still here.", "hu": "Köszönjük. A legtöbben ezt választják. Többségük még mindig itt van." }
+   ]
+  },
+  "menu-silent": {
+   "parts": [
+    { "voice": "robot", "en": "You did not choose anything. We respect that.", "hu": "Ön nem választott semmit. Ezt tiszteletben tartjuk." }
+   ]
+  },
+  "stairs-ask": {
+   "parts": [
+    { "voice": "robot", "en": "Tired of waiting? To take the stairs instead, press 1.", "hu": "Unja már a várakozást? Ha inkább a lépcsőn menne, nyomja meg az egyest." }
+   ]
+  },
+  "stairs-go": {
+   "parts": [
+    { "voice": "lift", "en": "Thank you. Please hold the handrail.", "hu": "Köszönjük. Kérjük, fogja a korlátot." },
+    { "sfx": "steps" },
+    { "voice": "lift", "en": "First floor.", "hu": "Első emelet." },
+    { "sfx": "steps" },
+    { "voice": "lift", "en": "Second floor.", "hu": "Második emelet." },
+    { "sfx": "steps" },
+    { "gap": 1 },
+    { "voice": "lift", "en": "You are now between the second and the third floor. There is a small window here, and a plant. Please wait.", "hu": "Ön most a második és a harmadik emelet között van. Van itt egy kis ablak, meg egy szobanövény. Kérjük, várjon." }
+   ]
+  },
+  "stairs-no": {
+   "parts": [
+    { "voice": "robot", "en": "No? The lift will not be long, then.", "hu": "Nem? Akkor a lift mindjárt itt lesz." }
+   ]
+  },
+  "there-ask": {
+   "parts": [
+    { "voice": "robot", "en": "We are just checking that you are still there. If you are still there, press 1. If you are not, press 2.", "hu": "Szeretnénk ellenőrizni, hogy ott van-e még. Ha ott van, nyomja meg az egyest. Ha nincs, a kettest." }
+   ]
+  },
+  "there-yes": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. We will tell the others.", "hu": "Köszönjük. Szólunk a többieknek." }
+   ]
+  },
+  "there-no": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. Then we will close your file.", "hu": "Köszönjük. Akkor lezárjuk az ügyét." },
+    { "gap": 3 },
+    { "voice": "robot", "en": "We have opened it again.", "hu": "Újra megnyitottuk." }
+   ]
+  },
+  "there-silent": {
+   "parts": [
+    { "voice": "robot", "en": "We can hear you being quiet.", "hu": "Halljuk, hogy csendben van." }
+   ]
+  },
+  "rate-ask": {
+   "parts": [
+    { "voice": "robot", "en": "While you wait, please rate this call. For very good, press 1. For very good, press 2. To keep waiting, press 3.", "hu": "Amíg vár, kérjük, értékelje a hívást. Ha nagyon elégedett, nyomja meg az egyest. Ha nagyon elégedett, a kettest. Ha tovább várna, a hármast." }
+   ]
+  },
+  "rate-good": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. We have passed this on to the music.", "hu": "Köszönjük. Továbbítottuk a zenének." }
+   ]
+  },
+  "rate-wait": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. That is not a rating, but we are pleased.", "hu": "Köszönjük. Ez ugyan nem értékelés, de örülünk neki." }
+   ]
+  },
+  "rate-silent": {
+   "parts": [
+    { "voice": "robot", "en": "We have filled it in for you. You were delighted.", "hu": "Kitöltöttük Ön helyett. Ön el volt ragadtatva." }
+   ]
+  },
+  "weight-ask": {
+   "parts": [
+    { "voice": "robot", "en": "For your safety, please type how many kilos this call may carry, and then press hash.", "hu": "Biztonsága érdekében kérjük, írja be, hány kilót bír el ez a hívás, majd nyomja meg a kettőskeresztet." }
+   ]
+  },
+  "weight-over": {
+   "parts": [
+    { "gap": 0.5 },
+    { "voice": "robot", "en": "Thank you. We are over that. Somebody has to get out, and it cannot be the music.", "hu": "Köszönjük. Ezt már túlléptük. Valakinek ki kell szállnia, és az nem lehet a zene." }
+   ]
+  },
+  "weight-silent": {
+   "parts": [
+    { "voice": "robot", "en": "Then please do not bring anything heavy into this call.", "hu": "Akkor kérjük, ne hozzon semmi nehezet ebbe a hívásba." }
+   ]
+  },
+  "back-ask": {
+   "parts": [
+    { "voice": "robot", "en": "You do not have to wait on the line. To be called back, press 1.", "hu": "Nem kell a vonalban várakoznia. Ha visszahívást kér, nyomja meg az egyest." }
+   ]
+  },
+  "back-go": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you. We are calling you now.", "hu": "Köszönjük. Most hívjuk Önt." },
+    { "gap": 0.5 },
+    { "sfx": "busy" },
+    { "gap": 0.4 },
+    { "voice": "robot", "en": "Your number is engaged. You seem to be on the phone. Please hold until you have finished.", "hu": "Az Ön száma foglalt. Úgy látjuk, éppen telefonál. Kérjük, tartsa a vonalat, amíg be nem fejezi." }
+   ]
+  },
+  "back-no": {
+   "parts": [
+    { "voice": "robot", "en": "Good. We would have missed you.", "hu": "Jó. Hiányzott volna nekünk." }
+   ]
+  },
+  "ten": {
+   "parts": [
+    { "voice": "robot", "en": "You have now waited for more than ten minutes. Nobody has waited longer today. One man nearly did, but his lift came.", "hu": "Ön már több mint tíz perce vár. Ma még senki nem várt ennél tovább. Valaki majdnem, de neki megjött a liftje." }
+   ]
+  },
+  "thirty": {
+   "parts": [
+    { "voice": "robot", "en": "You have now been with us for more than half an hour. The engineers have started asking about you.", "hu": "Ön már több mint fél órája velünk van. A szerelők már kérdezgetnek Ön felől." }
+   ]
+  },
+  "online": {
+   "parts": [
+    { "voice": "robot", "en": "Did you know that you can also report a broken lift without calling us? You will find the form on the noticeboard. Inside the lift.", "hu": "Tudta, hogy telefonálás nélkül is bejelentheti az elromlott liftet? Az űrlapot a hirdetőtáblán találja. A liftben." }
+   ]
+  },
+  "recorded": {
+   "parts": [
+    { "voice": "robot", "en": "As we mentioned, this call is being recorded. Here is a part that we enjoyed.", "hu": "Ahogy említettük, a hívást rögzítjük. Most lejátsszuk azt a részt, amelyik nekünk a legjobban tetszett." },
+    { "gap": 5 },
+    { "voice": "robot", "en": "That was you, waiting.", "hu": "Ez Ön volt, várakozás közben." }
+   ]
+  },
+  "martin-1": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.7 },
+    { "voice": "martin", "en": "Hello, Half Landing Lifts, Martin speaking. Sorry about the wait.", "hu": "Félemelet Liftügyelet, Marci vagyok, jó napot. Elnézést a várakozásért." },
+    { "gap": 0.5 },
+    { "voice": "martin", "en": "Before I do anything. Is your building taller than it is wide?", "hu": "Először is egy kérdés. Az Önök háza magasabb, mint amilyen széles?" },
+    { "gap": 4.5 },
+    { "voice": "martin", "en": "Right. And is that including the roof?", "hu": "Értem. És ez tetővel együtt?" },
+    { "gap": 4 },
+    { "voice": "martin", "en": "Okay. Hm. That's not one of the answers I've got here.", "hu": "Jó. Hát, ilyen válasz nekem itt nincs." },
+    { "gap": 0.8 },
+    { "voice": "martin", "en": "One moment. I'm just going to ask somebody who's been in a building.", "hu": "Egy pillanat. Megkérdezek valakit, aki járt már házban." },
+    { "gap": 0.3 },
+    { "sfx": "click" }
+   ]
+  },
+  "martin-2": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "martin", "en": "Hello, it's Martin again. I've asked, and the answer is forty-one.", "hu": "Jó napot, megint Marci. Megkérdeztem, és a válasz negyvenegy." },
+    { "gap": 4 },
+    { "voice": "martin", "en": "Does that help?", "hu": "Ez segít?" },
+    { "gap": 3.5 },
+    { "voice": "martin", "en": "No. I did write down the answer. I didn't write down the question.", "hu": "Nem. A választ felírtam. A kérdést nem írtam fel." },
+    { "gap": 1.2 },
+    { "voice": "martin", "en": "I'll go back and ask what I asked.", "hu": "Visszamegyek, és megkérdezem, mit kérdeztem." },
+    { "gap": 0.3 },
+    { "sfx": "click" }
+   ]
+  },
+  "martin-3": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "martin", "en": "It's Martin. Good news. I've found you an engineer.", "hu": "Marci vagyok. Jó hírem van. Találtam Önnek egy szerelőt." },
+    { "gap": 2 },
+    { "voice": "martin", "en": "He's coming up to my desk now, to talk to you himself.", "hu": "Most jön fel hozzám, és személyesen beszél Önnel." },
+    { "gap": 3.5 },
+    { "voice": "martin", "en": "He's taking the lift.", "hu": "Lifttel jön." },
+    { "gap": 6 },
+    { "voice": "martin", "en": "He should be here by now.", "hu": "Már itt kellene lennie." },
+    { "gap": 4 },
+    { "voice": "martin", "en": "Oh.", "hu": "Jaj." },
+    { "gap": 1 },
+    { "voice": "martin", "en": "One moment.", "hu": "Egy pillanat." },
+    { "gap": 0.3 },
+    { "sfx": "click" }
+   ]
+  },
+  "carol-1": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.4 },
+    { "sfx": "typing" },
+    { "voice": "carol", "en": "Hiya, bear with me, it's just loading you up.", "hu": "Jó napot, Erika vagyok. Egy kis türelmet, most tölti be Önt a rendszer." },
+    { "sfx": "typing" },
+    { "gap": 1.5 },
+    { "voice": "carol", "en": "It's doing the little circle.", "hu": "Most azt a kis karikát pörgeti." },
+    { "gap": 3.5 },
+    { "sfx": "typing" },
+    { "voice": "carol", "en": "Oh, there you are. Oh. It says we've already fixed it.", "hu": "Á, megvan. Jé. Azt írja, hogy ezt már megjavítottuk." },
+    { "gap": 2.5 },
+    { "voice": "carol", "en": "Twice, it says. And you were very happy.", "hu": "Kétszer is. És hogy Ön nagyon elégedett volt." },
+    { "gap": 2.5 },
+    { "voice": "carol", "en": "I'll pop you back in the queue, love, so they can see what went wrong with you.", "hu": "Visszateszem a sorba, drága, hogy megnézzék, mi romlott el Önben." },
+    { "gap": 0.3 },
+    { "sfx": "click" }
+   ]
+  },
+  "carol-2": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.4 },
+    { "voice": "carol", "en": "Hiya. Oh, this isn't me, this is a colleague who deals with these. I'll put you through.", "hu": "Jó napot. Ja, ezzel nem én foglalkozom, hanem egy kolléganőm. Kapcsolom." },
+    { "gap": 0.4 },
+    { "sfx": "click" },
+    { "gap": 0.3 },
+    { "sfx": "ring" },
+    { "sfx": "click" },
+    { "gap": 0.4 },
+    { "voice": "carol", "en": "Hiya, Half Landing Lifts, Carol speaking.", "hu": "Félemelet Liftügyelet, Erika vagyok, jó napot." },
+    { "gap": 2.5 },
+    { "voice": "carol", "en": "Oh. It's you.", "hu": "Ja. Ön az." },
+    { "gap": 1.5 },
+    { "voice": "carol", "en": "She's not here today, is she. I'll put you back.", "hu": "Ő ma nincs is bent. Visszateszem a sorba." },
+    { "gap": 0.3 },
+    { "sfx": "click" }
+   ]
+  },
+  "carol-3": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.4 },
+    { "voice": "carol", "en": "Hiya, can I take a name?", "hu": "Jó napot, kérhetnék egy nevet?" },
+    { "gap": 1.2 },
+    { "voice": "carol", "en": "Not yours, love. The lift's.", "hu": "Nem az Önét, drága. A liftét." },
+    { "gap": 4 },
+    { "voice": "carol", "en": "It hasn't got one?", "hu": "Nincs neki?" },
+    { "gap": 2.5 },
+    { "voice": "carol", "en": "And how long have you been going up and down in it?", "hu": "És mióta jár vele fel-le?" },
+    { "gap": 4 },
+    { "voice": "carol", "en": "And you never asked.", "hu": "És sosem kérdezte meg." },
+    { "gap": 2 },
+    { "voice": "carol", "en": "I'm going to need a minute.", "hu": "Nekem most kell egy perc." },
+    { "gap": 0.3 },
+    { "sfx": "click" }
+   ]
+  },
+  "engineer-1": {
+   "bed": "shaft",
+   "fx": "lift",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.8 },
+    { "voice": "engineer", "en": "Hello? Is that the office?", "hu": "Halló? Az iroda az?" },
+    { "gap": 3 },
+    { "voice": "engineer", "en": "You're not the office.", "hu": "Ön nem az iroda." },
+    { "gap": 1.5 },
+    { "voice": "engineer", "en": "Right. I'm the engineer. I was on my way to you.", "hu": "Na. Én vagyok a szerelő. Épp Önhöz indultam." },
+    { "gap": 1.5 },
+    { "voice": "engineer", "en": "I'm in a lift. It's stopped. I pressed the alarm, and it rang you.", "hu": "Egy liftben vagyok. Megállt. Megnyomtam a vészhívót, és az Önt hívta fel." },
+    { "gap": 4 },
+    { "voice": "engineer", "en": "So what do you normally do?", "hu": "Ilyenkor mit szoktak csinálni?" },
+    { "gap": 4 },
+    { "sfx": "ding" },
+    { "voice": "engineer", "en": "Oh, hang on. It's moving.", "hu": "Várjon csak. Elindult." },
+    { "gap": 2.5 },
+    { "voice": "engineer", "en": "No. That was me.", "hu": "Nem. Az én voltam." },
+    { "gap": 0.8 },
+    { "sfx": "click" }
+   ]
+  },
+  "trainee-1": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.8 },
+    { "voice": "trainee", "en": "Hello, you're speaking to, um. It's my first day.", "hu": "Jó napot, Ön most, hogy is mondjam. Ez az első napom." },
+    { "gap": 1.5 },
+    { "voice": "trainee", "en": "It says here, use the customer's name. They haven't given me one.", "hu": "Ide az van írva, hogy szólítsam a nevén az ügyfelet. De nem kaptam nevet." },
+    { "gap": 1.5 },
+    { "voice": "trainee", "en": "Then it says, smile, they can hear it.", "hu": "Aztán azt írja, hogy mosolyogjak, mert hallatszik." },
+    { "gap": 3 },
+    { "voice": "trainee", "en": "Did you hear that?", "hu": "Hallotta?" },
+    { "gap": 3 },
+    { "voice": "trainee", "en": "Okay. Now I press the green button, and you go to an engineer.", "hu": "Jó. Most megnyomom a zöld gombot, és kapcsolom a szerelőt." },
+    { "gap": 0.5 },
+    { "sfx": "click" },
+    { "gap": 1.5 },
+    { "voice": "trainee", "en": "They're both green.", "hu": "Mind a kettő zöld." },
+    { "gap": 0.6 },
+    { "sfx": "click" }
+   ]
+  },
+  "crossed-1": {
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "caller", "en": "Hello? Hello! At last!", "hu": "Halló? Halló! Na végre!" },
+    { "gap": 1.5 },
+    { "voice": "caller", "en": "Are you the lift people?", "hu": "Maguk azok, a liftesek?" },
+    { "gap": 3.5 },
+    { "voice": "caller", "en": "You're waiting as well?", "hu": "Maga is vár?" },
+    { "gap": 2.5 },
+    { "voice": "caller", "en": "What number did they tell you?", "hu": "Magának milyen számot mondtak?" },
+    { "gap": 4 },
+    { "voice": "caller", "en": "That's my number.", "hu": "Az az én számom." },
+    { "gap": 2 },
+    { "voice": "caller", "en": "They gave you my number.", "hu": "Odaadták magának az én számomat." },
+    { "gap": 1.5 },
+    { "voice": "caller", "en": "Don't touch anything. The music's coming back.", "hu": "Ne nyúljon semmihez. Jön vissza a zene." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
+  },
+  "dinner-1": {
+   "bed": "dinner",
+   "fx": "table",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 1.5 },
+    { "voice": "mum", "en": "Is that the lift phone? You said you'd leave it at work.", "hu": "Ez a liftes telefon? Azt mondtad, bent hagyod az irodában." },
+    { "gap": 0.5 },
+    { "voice": "dad", "en": "I'm on call. It doesn't mean anything. Nobody ever gets through.", "hu": "Ügyeletes vagyok. Az nem jelent semmit. Engem még soha senki nem ért el." },
+    { "gap": 1.6 },
+    { "voice": "mum", "en": "Can you pass the potatoes.", "hu": "Ideadod a krumplit?" },
+    { "gap": 2.2 },
+    { "voice": "dad", "en": "These are good. Did you do something to them?", "hu": "Ez nagyon jó lett. Tettél bele valamit?" },
+    { "gap": 0.6 },
+    { "voice": "mum", "en": "Salt.", "hu": "Sót." },
+    { "gap": 2.8 },
+    { "voice": "mum", "en": "It's got a little green light on.", "hu": "Világít rajta egy kis zöld lámpa." },
+    { "gap": 0.6 },
+    { "voice": "dad", "en": "It does that when there's somebody there.", "hu": "Az akkor világít, ha van valaki a vonalban." },
+    { "gap": 3.2 },
+    { "voice": "mum", "en": "So is there somebody there?", "hu": "És van valaki a vonalban?" },
+    { "gap": 1.2 },
+    { "voice": "dad", "en": "I'm eating.", "hu": "Eszem." },
+    { "gap": 1.5 },
+    { "sfx": "click" }
+   ]
+  },
+  "dinner-2": {
+   "bed": "dinner",
+   "fx": "table",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 1.5 },
+    { "voice": "mum", "en": "It's still green.", "hu": "Még mindig zöld." },
+    { "gap": 1.5 },
+    { "voice": "dad", "en": "They get tired.", "hu": "Majd elfáradnak." },
+    { "gap": 2.5 },
+    { "voice": "mum", "en": "What if it's somebody who's stuck in a lift?", "hu": "És ha valaki beszorult egy liftbe?" },
+    { "gap": 0.7 },
+    { "voice": "dad", "en": "Then they've got time.", "hu": "Akkor ráér." },
+    { "gap": 3 },
+    { "voice": "mum", "en": "You could just say hello.", "hu": "Legalább beleszólhatnál." },
+    { "gap": 2 },
+    { "voice": "dad", "en": "And then what?", "hu": "És utána mi lesz?" },
+    { "gap": 3 },
+    { "voice": "mum", "en": "Hello?", "hu": "Halló?" },
+    { "gap": 2.5 },
+    { "voice": "mum", "en": "They're not saying anything.", "hu": "Nem szól bele." },
+    { "gap": 0.8 },
+    { "voice": "dad", "en": "You see.", "hu": "Na látod." },
+    { "gap": 1 },
+    { "sfx": "click" }
+   ]
+  },
+  "office-1": {
+   "bed": "office",
+   "fx": "muffled",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 4 },
+    { "voice": "colleague", "en": "Whose phone is that?", "hu": "Ez kinek a telefonja?" },
+    { "gap": 1.2 },
+    { "voice": "carol", "en": "Not mine. Mine's the one that doesn't work.", "hu": "Nem az enyém. Az enyém az, amelyik nem működik." },
+    { "gap": 3 },
+    { "sfx": "typing" },
+    { "voice": "colleague", "en": "It's been like that since before lunch.", "hu": "Ez már ebéd előtt is ezt csinálta." },
+    { "gap": 1.4 },
+    { "voice": "carol", "en": "Just leave it. They stop on their own.", "hu": "Hagyd. Majd abbahagyja magától." },
+    { "gap": 5 },
+    { "voice": "colleague", "en": "This one's not stopping.", "hu": "Ez nem hagyja abba." },
+    { "gap": 2.5 },
+    { "sfx": "click" }
+   ]
+  },
+  "office-2": {
+   "bed": "office",
+   "fx": "muffled",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 3 },
+    { "voice": "colleague", "en": "Is there any cake left?", "hu": "Maradt még a tortából?" },
+    { "gap": 0.8 },
+    { "voice": "carol", "en": "One piece. It's for whoever's on the phone.", "hu": "Egy szelet. Azé, aki a vonalban van." },
+    { "gap": 2.5 },
+    { "voice": "colleague", "en": "Who is on the phone?", "hu": "Ki van a vonalban?" },
+    { "gap": 1 },
+    { "voice": "carol", "en": "Nobody's picked it up.", "hu": "Még senki nem vette fel." },
+    { "gap": 4 },
+    { "voice": "colleague", "en": "It's very good.", "hu": "Nagyon finom." },
+    { "gap": 1.5 },
+    { "voice": "carol", "en": "What is?", "hu": "Mi finom?" },
+    { "gap": 3 },
+    { "sfx": "click" }
+   ]
+  },
+  "pocket-1": {
+   "bed": "pocket",
+   "fx": "muffled",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 3 },
+    { "voice": "engineer", "en": "Afternoon. Yeah, the lift, third floor.", "hu": "Jó napot. Igen, a lift, a harmadikon." },
+    { "gap": 3 },
+    { "sfx": "ding" },
+    { "gap": 1 },
+    { "voice": "lift", "en": "Doors opening.", "hu": "Az ajtók nyílnak." },
+    { "gap": 1.5 },
+    { "voice": "engineer", "en": "No, no, you go ahead. I'll take the stairs.", "hu": "Nem, nem, menjenek csak. Én a lépcsőn megyek." },
+    { "gap": 1.5 },
+    { "voice": "engineer", "en": "I never go in them myself.", "hu": "Én ezekbe sosem szállok be." },
+    { "gap": 6 },
+    { "sfx": "click" }
+   ]
+  },
+  "doors-open": {
+   "parts": [
+    { "sfx": "ding" },
+    { "gap": 0.6 },
+    { "voice": "lift", "en": "Doors opening.", "hu": "Az ajtók nyílnak." }
+   ]
+  },
+  "doors-close": {
+   "parts": [
+    { "voice": "lift", "en": "Doors closing.", "hu": "Az ajtók záródnak." }
+   ]
+  },
+  "goodbye": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you for calling Half Landing Lifts. Your problem has now been solved. Goodbye.", "hu": "Köszönjük, hogy a Félemelet Liftügyeletet hívta. A problémáját megoldottuk. Viszonthallásra." },
+    { "gap": 0.5 },
+    { "sfx": "click" },
+    { "gap": 6 },
+    { "voice": "robot", "en": "You are still here. Then it has not been solved.", "hu": "Ön még mindig itt van. Akkor mégsem oldottuk meg." }
+   ]
+  },
+  "connect": {
+   "parts": [
+    { "voice": "robot", "en": "Thank you for your patience. We are now connecting you to an engineer.", "hu": "Köszönjük a türelmét. Most kapcsoljuk Önnek a szerelőt." }
+   ]
+  },
+  "connect-tail": {
+   "parts": [
+    { "voice": "robot", "en": "All our engineers are waiting. The one we have just called is in this queue. He is right behind you.", "hu": "Minden szerelőnk várakozik. Akit most hívtunk, ugyanebben a sorban áll. Közvetlenül Ön mögött." }
+   ]
+  },
+  "react-mute": {
+   "parts": [
+    { "voice": "robot", "en": "We noticed that you have muted yourself. That is fine. We were not listening.", "hu": "Észrevettük, hogy elnémította magát. Semmi gond. Eddig sem figyeltünk." }
+   ]
+  },
+  "react-unmute": {
+   "parts": [
+    { "voice": "robot", "en": "Welcome back. You did not miss anything.", "hu": "Üdvözöljük újra. Nem maradt le semmiről." }
+   ]
+  },
+  "react-speaker": {
+   "parts": [
+    { "voice": "robot", "en": "We are on speaker now. Hello, everybody. You have all been added to the queue.", "hu": "Kihangosított minket. Jó napot mindenkinek. Mindannyiukat felvettük a sorba." }
+   ]
+  },
+  "react-away": {
+   "parts": [
+    { "voice": "robot", "en": "You were looking at something else just now. We carried on waiting without you.", "hu": "Az előbb valami mást nézett. Mi addig Ön nélkül vártunk tovább." }
+   ]
+  },
+  "react-zero": {
+   "parts": [
+    { "voice": "robot", "en": "You pressed zero, to speak to a person. We asked the person. You are now number", "hu": "Ön megnyomta a nullát, mert emberrel szeretne beszélni. Megkérdeztük az embert. Az Ön helye a sorban:" }
+   ]
+  },
+  "react-keys": {
+   "parts": [
+    { "voice": "robot", "en": "Please do not press buttons during the music. The band can hear it.", "hu": "Kérjük, zene közben ne nyomkodja a gombokat. A zenekar is hallja." }
+   ]
+  }
+ },
+ "opening": [
+  { "play": "lang" },
+  {
+   "ask": { "n": 1, "wait": 7 },
+   "on": {
+    "1": [],
+    "2": [
+     { "lang": "hu" }
+    ],
+    "silent": [
+     { "play": "lang-silent" }
+    ],
+    "else": [
+     { "play": "lang-other" }
+    ]
+   }
+  },
+  { "gap": 0.5 },
+  { "play": "welcome" }
+ ],
+ "scenes": [
+  {
+   "id": "queue-down",
+   "kind": "queue",
+   "weight": 3,
+   "minAt": 0,
+   "cooldown": 420,
+   "steps": [
+    {
+     "queue": [ -3, -1 ]
+    },
+    { "play": "queue-down" },
+    { "number": "queue" },
+    { "play": "queue-tail" }
+   ]
+  },
+  {
+   "id": "queue-up",
+   "kind": "queue",
+   "weight": 2,
+   "minAt": 150,
+   "cooldown": 540,
+   "steps": [
+    {
+     "queue": [ 4, 9 ]
+    },
+    { "play": "queue-up" },
+    { "number": "queue" },
+    { "play": "queue-tail" }
+   ]
+  },
+  {
+   "id": "swap",
+   "kind": "queue",
+   "weight": 2,
+   "minAt": 400,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "swap-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "1": [
+       {
+        "queue": [ 5, 9 ]
+       },
+       { "play": "swap-yes" },
+       { "number": "queue" },
+       { "play": "queue-tail" }
+      ],
+      "silent": [
+       {
+        "queue": [ 5, 9 ]
+       },
+       { "play": "swap-silent" },
+       { "number": "queue" },
+       { "play": "queue-tail" }
+      ],
+      "else": [
+       { "play": "swap-no" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "floors",
+   "kind": "queue",
+   "weight": 2,
+   "minAt": 200,
+   "cooldown": 900,
+   "steps": [
+    {
+     "roll": [ "floors", 3, 28 ]
+    },
+    { "play": "floors" },
+    { "number": "floors" },
+    { "play": "floors-tail" }
+   ]
+  },
+  {
+   "id": "ref-give",
+   "kind": "robot",
+   "weight": 5,
+   "minAt": 40,
+   "cooldown": 2100,
+   "steps": [
+    { "newRef": true },
+    { "play": "ref-give" },
+    { "digits": "ref" },
+    { "play": "ref-given" }
+   ]
+  },
+  {
+   "id": "ref-ask",
+   "kind": "robot",
+   "weight": 6,
+   "minAt": 300,
+   "cooldown": 1200,
+   "needs": "ref",
+   "steps": [
+    { "play": "ref-ask" },
+    {
+     "ask": { "n": 9, "wait": 10, "match": "ref" },
+     "on": {
+      "match": [
+       { "newRef": true },
+       { "play": "ref-right" },
+       { "digits": "ref" },
+       { "play": "ref-given" }
+      ],
+      "silent": [
+       { "play": "ref-silent" }
+      ],
+      "else": [
+       { "play": "typed" },
+       { "digits": "typed" },
+       { "play": "ref-wrong" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "rate",
+   "kind": "robot",
+   "weight": 3,
+   "minAt": 120,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "rate-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "1": [
+       { "play": "rate-good" }
+      ],
+      "2": [
+       { "play": "rate-good" }
+      ],
+      "silent": [
+       { "play": "rate-silent" }
+      ],
+      "else": [
+       { "play": "rate-wait" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "weight",
+   "kind": "robot",
+   "weight": 2,
+   "minAt": 240,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "weight-ask" },
+    {
+     "ask": { "n": 4, "wait": 8 },
+     "on": {
+      "silent": [
+       { "play": "weight-silent" }
+      ],
+      "else": [
+       { "play": "typed" },
+       { "digits": "typed" },
+       { "play": "weight-over" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "callback",
+   "kind": "robot",
+   "weight": 4,
+   "minAt": 200,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "back-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "1": [
+       { "play": "back-go" }
+      ],
+      "silent": [
+       { "play": "back-no" }
+      ],
+      "else": [
+       { "play": "back-no" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "online",
+   "kind": "robot",
+   "weight": 2,
+   "minAt": 60,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "online" }
+   ]
+  },
+  {
+   "id": "recorded",
+   "kind": "robot",
+   "weight": 2,
+   "minAt": 360,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "recorded" }
+   ]
+  },
+  {
+   "id": "ten",
+   "kind": "time",
+   "weight": 20,
+   "minAt": 600,
+   "cooldown": 1000000,
+   "steps": [
+    { "play": "ten" }
+   ]
+  },
+  {
+   "id": "thirty",
+   "kind": "time",
+   "weight": 20,
+   "minAt": 1800,
+   "cooldown": 1000000,
+   "steps": [
+    { "play": "thirty" }
+   ]
+  },
+  {
+   "id": "menu",
+   "kind": "menu",
+   "weight": 4,
+   "minAt": 30,
+   "cooldown": 1500,
+   "steps": [
+    { "play": "menu-list" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "4": [
+       { "play": "menu-inside" },
+       {
+        "ask": { "n": 1, "wait": 6 },
+        "on": {
+         "else": [
+          { "play": "menu-inside-go" },
+          { "digits": "typed" }
+         ]
+        }
+       },
+       { "play": "menu-inside-end" }
+      ],
+      "5": [
+       { "play": "menu-mirror" }
+      ],
+      "6": [
+       { "play": "menu-smell" }
+      ],
+      "7": [
+       { "play": "menu-buttons" }
+      ],
+      "9": [
+       { "again": true }
+      ],
+      "silent": [
+       { "play": "menu-silent" }
+      ],
+      "else": [
+       { "play": "menu-other" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "stairs",
+   "kind": "menu",
+   "weight": 3,
+   "minAt": 300,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "stairs-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "1": [
+       { "play": "stairs-go" }
+      ],
+      "silent": [
+       { "play": "stairs-no" }
+      ],
+      "else": [
+       { "play": "stairs-no" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "still-there",
+   "kind": "menu",
+   "weight": 3,
+   "minAt": 240,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "there-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "2": [
+       { "play": "there-no" }
+      ],
+      "silent": [
+       { "play": "there-silent" }
+      ],
+      "else": [
+       { "play": "there-yes" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "martin-1",
+   "kind": "person",
+   "weight": 5,
+   "minAt": 60,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "martin-1" }
+   ]
+  },
+  {
+   "id": "martin-2",
+   "kind": "person",
+   "weight": 5,
+   "minAt": 240,
+   "cooldown": 2100,
+   "needs": "martin-1",
+   "steps": [
+    { "play": "martin-2" }
+   ]
+  },
+  {
+   "id": "martin-3",
+   "kind": "person",
+   "weight": 5,
+   "minAt": 480,
+   "cooldown": 2100,
+   "needs": "martin-2",
+   "steps": [
+    { "play": "martin-3" }
+   ]
+  },
+  {
+   "id": "carol-1",
+   "kind": "person",
+   "weight": 4,
+   "minAt": 120,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "carol-1" }
+   ]
+  },
+  {
+   "id": "carol-2",
+   "kind": "person",
+   "weight": 4,
+   "minAt": 420,
+   "cooldown": 2100,
+   "needs": "carol-1",
+   "steps": [
+    { "play": "carol-2" }
+   ]
+  },
+  {
+   "id": "carol-3",
+   "kind": "person",
+   "weight": 3,
+   "minAt": 300,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "carol-3" }
+   ]
+  },
+  {
+   "id": "trainee-1",
+   "kind": "person",
+   "weight": 3,
+   "minAt": 180,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "trainee-1" }
+   ]
+  },
+  {
+   "id": "engineer-1",
+   "kind": "wrong",
+   "weight": 4,
+   "minAt": 420,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "engineer-1" }
+   ]
+  },
+  {
+   "id": "crossed-1",
+   "kind": "wrong",
+   "weight": 3,
+   "minAt": 270,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "crossed-1" }
+   ]
+  },
+  {
+   "id": "dinner-1",
+   "kind": "wrong",
+   "weight": 4,
+   "minAt": 90,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "dinner-1" }
+   ]
+  },
+  {
+   "id": "dinner-2",
+   "kind": "wrong",
+   "weight": 5,
+   "minAt": 480,
+   "cooldown": 2100,
+   "needs": "dinner-1",
+   "steps": [
+    { "play": "dinner-2" }
+   ]
+  },
+  {
+   "id": "office-1",
+   "kind": "wrong",
+   "weight": 3,
+   "minAt": 90,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "office-1" }
+   ]
+  },
+  {
+   "id": "office-2",
+   "kind": "wrong",
+   "weight": 3,
+   "minAt": 360,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "office-2" }
+   ]
+  },
+  {
+   "id": "pocket-1",
+   "kind": "wrong",
+   "weight": 3,
+   "minAt": 300,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "pocket-1" }
+   ]
+  },
+  {
+   "id": "doors",
+   "kind": "false-end",
+   "weight": 3,
+   "minAt": 100,
+   "cooldown": 1200,
+   "steps": [
+    { "gap": 1.5 },
+    { "play": "ring" },
+    { "play": "pickup" },
+    { "gap": 1.5 },
+    { "play": "doors-open" },
+    { "gap": 4 },
+    { "play": "doors-close" },
+    { "gap": 0.6 }
+   ]
+  },
+  {
+   "id": "goodbye",
+   "kind": "false-end",
+   "weight": 3,
+   "minAt": 360,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "goodbye" }
+   ]
+  },
+  {
+   "id": "connect",
+   "kind": "false-end",
+   "weight": 4,
+   "minAt": 210,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "connect" },
+    { "play": "ring" },
+    { "play": "pickup" },
+    { "gap": 2 },
+    { "play": "connect-tail" }
+   ]
+  }
+ ],
+ "reactions": {
+  "mute": {
+   "cooldown": 180,
+   "steps": [
+    { "play": "react-mute" }
+   ]
+  },
+  "unmute": {
+   "cooldown": 180,
+   "steps": [
+    { "play": "react-unmute" }
+   ]
+  },
+  "speaker": {
+   "cooldown": 300,
+   "steps": [
+    { "play": "react-speaker" }
+   ]
+  },
+  "away": {
+   "cooldown": 240,
+   "steps": [
+    { "play": "react-away" }
+   ]
+  },
+  "zero": {
+   "cooldown": 60,
+   "steps": [
+    {
+     "queue": [ 3, 7 ]
+    },
+    { "play": "react-zero" },
+    { "number": "queue" },
+    { "play": "queue-tail" }
+   ]
+  },
+  "keys": {
+   "cooldown": 240,
+   "steps": [
+    { "play": "react-keys" }
+   ]
+  }
+ }
+}

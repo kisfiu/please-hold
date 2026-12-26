@@ -1,0 +1,79 @@
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+
+const audios = [];
+const listeners = {};
+globalThis.document = { hidden: false, addEventListener: (type, f) => { listeners[type] = f; } };
+globalThis.Audio = class {
+  paused = true;
+  ended = false;
+  src = '';
+  fails = false;
+  constructor() { audios.push(this); }
+  play() { if (this.fails) return Promise.reject(new Error('offline')); this.paused = false; this.ended = false; return Promise.resolve(); }
+  pause() { this.paused = true; }
+  removeAttribute() { this.src = ''; }
+  load() {}
+  finish() { this.paused = true; this.ended = true; this.onended(); }
+};
+URL.createObjectURL = blob => blob.name;
+const loading = {};
+globalThis.fetch = url => new Promise(done => { loading[url.split('/').pop()] = () => done({ ok: true, blob: async () => ({ name: url }) }); });
+const settle = () => new Promise(setImmediate);
+
+const { Player } = await import('../src/player.js');
+let player, voice, music;
+beforeEach(async () => {
+  audios.length = 0;
+  player = new Player({ tracks: [{ file: 'one' }, { file: 'two' }] });
+  [voice, music] = audios;
+  player.unlock();
+  await settle();
+});
+
+test('a clip that loads late does not take over from a newer one', async () => {
+  let done = false;
+  player.play('old');
+  player.play('new').then(() => { done = true; });
+  loading['new.mp3'](); await settle();
+  loading['old.mp3'](); await settle();
+  assert.match(voice.src, /new/);
+  voice.finish(); await settle();
+  assert.ok(done);
+});
+
+test('a clip still loading at hang-up does not play in the next call', async () => {
+  player.play('slow');
+  player.stop();
+  player.unlock();
+  const ringing = voice.src;
+  loading['slow.mp3'](); await settle();
+  assert.equal(voice.src, ringing);
+});
+
+test('coming back to the page resumes what was playing, and never old music under a voice', async () => {
+  player.music(true);
+  music.pause(); // a real call came in
+  listeners.visibilitychange();
+  assert.equal(music.paused, false);
+  player.music(false);
+  listeners.pointerdown();
+  assert.equal(music.paused, true);
+});
+
+test('hold music still sounds after its first load failed', async () => {
+  player.stop();
+  music.fails = true;
+  player.unlock(); await settle();
+  music.fails = false;
+  player.music(true); await settle();
+  assert.equal(music.muted, false);
+  assert.equal(music.paused, false);
+});
+
+test('after hang-up there is nothing left to play', () => {
+  player.music(true);
+  player.stop();
+  assert.ok(voice.paused && music.paused);
+  assert.equal(voice.src + music.src, '');
+});
