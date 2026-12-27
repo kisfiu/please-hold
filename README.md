@@ -1,11 +1,11 @@
 # Please Hold
 
-A joke page that looks like a phone. Dial any number and you reach Half Landing Lifts, an invented lift company that keeps you on hold until you give up. It calls nobody and sends nothing anywhere.
+A joke page that looks like a phone. Dial a number and you reach Half Landing Lifts, an invented lift company that keeps you on hold until you give up. Short emergency and service numbers, like 112, never connect. It calls nobody and sends nothing anywhere.
 
 ## Run
 
 ```bash
-npm start      # http://localhost:5084
+npm start      # http://localhost:5086
 npm test
 ```
 
@@ -32,7 +32,7 @@ Then render the sound; only changed lines are made again:
 
 ## Set up the renderer
 
-`.cache/` is not in git. It holds a Python 3.13 environment with `kokoro-onnx==0.6.1` and `piper-tts==1.9.2`, the voices in `.cache/models` (`kokoro-v1.0.onnx`, `voices-v1.0.bin` from the kokoro-onnx release `model-files-v1.0`; `hu_HU-{anna,berta,imre}-medium.onnx` with their `.json` from `rhasspy/piper-voices`) and the music in `.cache/music`.
+The renderer needs `ffmpeg` on the system. `.cache/` is not in git. It holds a Python 3.13 environment with `kokoro-onnx==0.6.1` and `piper-tts==1.9.2`, the voices in `.cache/models` (`kokoro-v1.0.onnx`, `voices-v1.0.bin` from the kokoro-onnx release `model-files-v1.0`; `hu_HU-{anna,berta,imre}-medium.onnx` with their `.json` from `rhasspy/piper-voices`) and the music in `.cache/music`, named as in `script.json` (`local-forecast.mp3`, `lobby-time.mp3`, `bossa-antigua.mp3`).
 
 ## Credits
 
