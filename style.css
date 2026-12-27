@@ -28,7 +28,7 @@ svg { width: 1em; height: 1em; fill: currentColor; display: block; }
 .keys button { height: var(--k); border-radius: 50%; background: var(--key); font-size: calc(var(--k) * .46); line-height: 1; display: grid; place-content: center; justify-items: center; }
 .keys button small { font-size: calc(var(--k) * .125); font-weight: 700; letter-spacing: .16em; margin-top: 3px; margin-right: -.16em; min-height: 1em; }
 .keys button.sign { font-size: calc(var(--k) * .56); }
-.keys button:active, .keys button.down { background: var(--key-down); }
+.keys button:active { background: var(--key-down); }
 #keypad { justify-content: flex-end; }
 #keypad { padding-bottom: calc(max(16px, env(safe-area-inset-bottom)) + 96px); }
 h1:focus { outline: 0; }
@@ -95,7 +95,7 @@ dialog form button { margin-top: 16px; width: 100%; padding: 12px; border-radius
 @media (max-height: 500px) {
   #phone { --k: min(84px, 12.5cqh); }
   #keypad { padding-bottom: 12px; }
-  #phone > nav { display: none; }
+  #phone[data-screen=keypad] > nav { display: none; }
   #about-open { inset: auto auto 10px 10px; margin: 0; }
   #status { margin-top: 2cqh; font-size: 15px; }
   #who { font-size: 22px; margin-top: 0; }

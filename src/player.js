@@ -1,4 +1,4 @@
-const DIGITS = Array.from({ length: 10 }, (_, d) => `n${d}`);
+const NUMBERS = Array.from({ length: 31 }, (_, n) => `n${n}`); // all that script.json has
 
 /** Two <audio> elements: one for clips, one for hold music, so the music carries on where it stopped. */
 export class Player {
@@ -9,9 +9,10 @@ export class Player {
   #live = false;
   #wear = 0;
   #turn = 0;
+  lang = 'en';
 
-  constructor({ tracks, lang = 'en', base = 'audio' }) {
-    Object.assign(this, { tracks, lang, base });
+  constructor({ tracks }) {
+    this.tracks = tracks;
     this.#music.loop = true;
     // A real phone call, Siri or taking out headphones pauses the page's sound.
     // Pick it up again when the caller comes back to the page or touches it.
@@ -31,17 +32,17 @@ export class Player {
       if (this.#playing !== this.#music) this.#music.pause();
       this.#music.muted = false;
     });
-    this.#voice.src = `${this.base}/${this.lang}/ring.mp3`;
+    this.#voice.src = `audio/${this.lang}/ring.mp3`;
     this.#voice.play().catch(() => {});
   }
 
   set loud(on) { this.#voice.volume = this.#music.volume = on ? 1 : 0.6; } // iPhones ignore this
 
-  /** Fetch clips early so there is no gap between them. The digits come along: any scene may read them out. */
-  prepare(clips) { return Promise.all([...clips, ...DIGITS].map(c => this.#file(c))); }
+  /** Fetch clips early so there is no gap between them. The numbers come along: any scene may read them out. */
+  prepare(clips, lang = this.lang) { return Promise.all([...clips, ...NUMBERS].map(c => this.#file(c, lang))); }
 
-  #file(clip) {
-    const url = `${this.base}/${this.lang}/${clip}.mp3`;
+  #file(clip, lang = this.lang) {
+    const url = `audio/${lang}/${clip}.mp3`;
     if (!this.#files.has(url)) {
       this.#files.set(url, fetch(url, { signal: AbortSignal.timeout(10_000) })
         .then(r => (r.ok ? r.blob() : Promise.reject(new Error(`${r.status} ${url}`))))
@@ -80,7 +81,7 @@ export class Player {
   #nextTrack(wear) {
     this.#wear = wear;
     const others = this.tracks.filter(t => !this.#music.src.includes(t.file));
-    this.#music.src = `${this.base}/music/${others[Math.floor(Math.random() * others.length)].file}${wear ? `-worn${wear}` : ''}.mp3`;
+    this.#music.src = `audio/music/${others[Math.floor(Math.random() * others.length)].file}${wear ? `-worn${wear}` : ''}.mp3`;
   }
 
   hush() {

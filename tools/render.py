@@ -4,7 +4,7 @@
     .cache/venv/bin/python tools/render.py --lines    print every line, to read and correct
 
 A file recordings/<lang>/<clip>-<n>.<any sound format> replaces the computer voice in line n of that clip.
-tools/record.py makes them.
+tools/record.py makes them. recordings/<lang>/lines.json keeps what each take says, see check_takes().
 """
 import hashlib
 import json
@@ -21,6 +21,7 @@ CACHE = ROOT / ".cache"
 SR = 24000
 ROBOTS = {"robot", "lift", "nora", "nora2"}
 SCRIPT = json.loads((ROOT / "script.json").read_text())
+MADE_FROM = ("music", "wear", "voices", "numbers", "clips")  # the parts of the script that change the sound
 
 
 # ---------- voices ----------
@@ -209,6 +210,29 @@ def lines(clip):
     return list(enumerate((p for p in clip["parts"] if "voice" in p), 1))
 
 
+def take_texts(lang, new=None):
+    """What each take of this language says, {"carol-1-2": text}, after adding the new ones."""
+    path = ROOT / "recordings" / lang / "lines.json"
+    texts = json.loads(path.read_text()) if path.exists() else {}
+    if new:
+        texts |= new
+        path.write_text(json.dumps(texts, ensure_ascii=False, indent=1, sort_keys=True))
+    return texts
+
+
+def check_takes():
+    """Stop if a line has changed since it was recorded: the old take would go out as the new line."""
+    wrong = []
+    for lang in SCRIPT["numbers"]:
+        now = {f"{name}-{n}": p[lang] for name, clip in SCRIPT["clips"].items() for n, p in lines(clip) if recording(lang, name, n)}
+        texts = take_texts(lang)
+        wrong += [f"\n{lang}/{take}\n  recorded: {texts[take]}\n  now:      {text}" for take, text in now.items() if texts.get(take, text) != text]
+        take_texts(lang, {take: text for take, text in now.items() if take not in texts})  # put there by hand: it says the line of today
+    if wrong:
+        sys.exit("These lines have changed since they were recorded:" + "".join(wrong) + "\n\nRecord them again with tools/record.py. "
+                 "If a take is still right, or you moved it to its new number, delete its line in recordings/<lang>/lines.json.")
+
+
 def take_audio(path):
     """A recording as loud as the computer voices, without the silence and the key clicks around it."""
     x = decode(path, "highpass=f=80,afftdn=nr=10")
@@ -321,10 +345,13 @@ def main():
             for n, p in lines(clip):
                 print(f"\n{name}-{n}  {p['voice']}", *(f"\n    {lang}: {p[lang]}" for lang in ("en", "hu") if lang in p), sep="")
         return
+    check_takes()
     seen_path = CACHE / "rendered.json"
     seen = json.loads(seen_path.read_text()) if seen_path.exists() else {}
     todo = [(key, stamp, make) for key, stamp, make in jobs()
             if seen.get(key) != stamp or not (ROOT / f"audio/{key}.mp3").exists()]
+    # Forget them first: a render that stops halfway leaves some of them new and some old.
+    seen_path.write_text(json.dumps({key: stamp for key, stamp in seen.items() if key not in {key for key, *_ in todo}}))
     # The voice engines are not safe to share between threads, so each gets its own process.
     missing = [line for line in dict.fromkeys(spoken()) if not speech_path(*line).exists()]
     with ProcessPoolExecutor(4) as pool:
@@ -332,6 +359,8 @@ def main():
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(lambda j: j[2](ROOT / f"audio/{j[0]}.mp3"), todo))
     seen_path.write_text(json.dumps(seen | {key: stamp for key, stamp, _ in todo}))
+    # npm test compares this with script.json, to notice a forgotten render
+    (ROOT / "audio/made-from.json").write_text(json.dumps({k: SCRIPT[k] for k in MADE_FROM}, ensure_ascii=False))
     print(f"rendered {len(todo)} files")
 
 

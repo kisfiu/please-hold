@@ -14,12 +14,17 @@ CLIPS = render.SCRIPT["clips"]
 
 
 def todo():
+    says = {lang: render.take_texts(lang) for lang in ("en", "hu")}
+
+    def done(lang, name, n, p):  # a line that changed after it was recorded is open again
+        return bool(render.recording(lang, name, n)) and says[lang].get(f"{name}-{n}", p[lang]) == p[lang]
+
     return [{"clip": name, "n": n, "voice": p["voice"], "text": {lang: p[lang] for lang in ("en", "hu")},
-             "done": {lang: bool(render.recording(lang, name, n)) for lang in ("en", "hu")}}
+             "done": {lang: done(lang, name, n, p) for lang in ("en", "hu")}}
             for name, clip in CLIPS.items() for n, p in render.lines(clip) if p["voice"] not in render.ROBOTS]
 
 
-LINES = {(x["clip"], str(x["n"])) for x in todo()}
+LINES = {(x["clip"], str(x["n"])): x["text"] for x in todo()}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -61,7 +66,7 @@ class Handler(BaseHTTPRequestHandler):
         kind = KINDS.get((self.headers.get("Content-Type") or "").split(";")[0])
         origin = (self.headers.get("Origin") or "").removeprefix("http://")
         where = self.route()
-        if self.headers.get("Host") not in HOSTS or origin not in HOSTS or not where or not kind or not 0 < size < 20_000_000:
+        if self.headers.get("Host") not in HOSTS or origin not in HOSTS or not where or where[0] != "take" or not kind or not 0 < size < 20_000_000:
             self.close_connection = True
             return self.answer("no", status=403)
         _, lang, clip, n = where
@@ -80,6 +85,7 @@ class Handler(BaseHTTPRequestHandler):
             if old != part:
                 old.unlink()
         part.rename(folder / f"{clip}-{n}{kind}")
+        render.take_texts(lang, {f"{clip}-{n}": LINES[clip, n][lang]})
         self.answer({"seconds": round(seconds, 1)})
 
     def log_message(self, *_):

@@ -77,6 +77,18 @@ function start() {
   const recent = recents();
   if (!number) return setNumber(recent[0]?.number ?? ''); // the phone redials the last number too
   if (isEmergency(number)) return about(true);
+  call = new Call({
+    number, script, player, clock,
+    fast: options.has('fast'),
+    only,
+    held: (Number(options.get('held')) || 0) * 60,
+    onAnswer: () => {
+      $('status').setAttribute('role', 'timer'); // a status would be read out every second
+      const tick = () => { $('status').textContent = time(call.seconds); };
+      tick();
+      ticker = setInterval(tick, 250);
+    },
+  });
   player.loud = false;
   player.lang = only && options.get('lang') === 'hu' ? 'hu' : 'en'; // a full call asks for the language itself
   player.unlock();
@@ -88,18 +100,6 @@ function start() {
   for (const b of [$('mute'), $('speaker')]) b.setAttribute('aria-pressed', false);
   show('in-call');
   $('who').focus();
-  call = new Call({
-    script, player, clock,
-    fast: options.has('fast'),
-    only,
-    held: (Number(options.get('held')) || 0) * 60,
-    onAnswer: () => {
-      $('status').setAttribute('role', 'timer'); // a status would be read out every second
-      const tick = () => { $('status').textContent = time(call.seconds); };
-      tick();
-      ticker = setInterval(tick, 250);
-    },
-  });
   call.run();
 }
 

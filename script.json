@@ -1,9 +1,9 @@
 {
  "music": [
-  { "file": "local-forecast", "title": "Local Forecast - Elevator" },
-  { "file": "lobby-time", "title": "Lobby Time" },
-  { "file": "bossa-antigua", "title": "Bossa Antigua" },
-  { "file": "elise", "title": "Für Elise, first nine notes" }
+  { "file": "local-forecast" },
+  { "file": "lobby-time" },
+  { "file": "bossa-antigua" },
+  { "file": "elise" }
  ],
  "wear": [ 480, 1200 ],
  "voices": {

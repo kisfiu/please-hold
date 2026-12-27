@@ -11,6 +11,7 @@ export const clipsOf = steps => steps.flatMap(s => [s.play ?? [], ...Object.valu
 
 /**
  * One phone call. It only ends when hangUp() is called.
+ * number: what was dialled; an emergency number is refused here too, whatever the page does.
  * player: play, hush, music, prepare and stop, see player.js; clock: now() and sleep(s), both in seconds.
  */
 export class Call {
@@ -24,7 +25,8 @@ export class Call {
   vars = { queue: 7 };
   answeredAt = null;
 
-  constructor({ script, player, clock, rng = Math.random, fast = false, only = null, held = 0, onAnswer = () => {} }) {
+  constructor({ number, script, player, clock, rng = Math.random, fast = false, only = null, held = 0, onAnswer = () => {} }) {
+    if (isEmergency(number)) throw new Error('emergency numbers never connect');
     Object.assign(this, { script, player, clock, rng, fast, only, held, onAnswer });
     this.director = new Director(script.scenes, rng);
     this.#gone.catch(() => {});
@@ -32,7 +34,10 @@ export class Call {
 
   async run() {
     try {
-      if (!this.only) this.player.prepare(clipsOf(this.script.opening));
+      if (!this.only) {
+        this.player.prepare(clipsOf(this.script.opening));
+        this.player.prepare(['welcome'], 'hu'); // in case the caller presses 2
+      }
       await this.#play('ring');
       this.answeredAt = this.clock.now() - this.held;
       this.onAnswer();

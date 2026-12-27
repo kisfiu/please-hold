@@ -1,5 +1,6 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 const audios = [];
 const listeners = {};
@@ -40,6 +41,12 @@ test('a clip that loads late does not take over from a newer one', async () => {
   assert.match(voice.src, /new/);
   voice.finish(); await settle();
   assert.ok(done);
+});
+
+test('every number is fetched before a scene starts', () => {
+  const { numbers } = JSON.parse(readFileSync(new URL('../script.json', import.meta.url)));
+  player.prepare([]);
+  for (const lang of ['en', 'hu']) numbers[lang].forEach((_, n) => assert.ok(loading[`n${n}.mp3`], `n${n}`));
 });
 
 test('a clip still loading at hang-up does not play in the next call', async () => {

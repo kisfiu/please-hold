@@ -26,13 +26,15 @@ Then render the sound; only changed lines are made again:
 .cache/venv/bin/python tools/render.py
 ```
 
+`npm test` fails if you forget this, or if the code for a phone number in `phone/` is out of date (`node phone/build.js`).
+
 ## Use your own voice
 
 ```bash
 .cache/venv/bin/python tools/record.py      # http://localhost:5085, only on this computer
 ```
 
-Pick a language and a character, press Space, say the line, press Space again. "Hear the scene" plays it with the other voices, the background noise and the telephone sound. Lines without a recording keep the computer voice. `?redo=martin-1-2,dinner-1-9` shows only those lines. Then run `tools/render.py`.
+Pick a language and a character, press Space, say the line, press Space again. "Hear the scene" plays it with the other voices, the background noise and the telephone sound. Lines without a recording keep the computer voice. `?redo=martin-1-2,dinner-1-9` shows only those lines. Then run `tools/render.py`. It stops if a line has changed since it was recorded, and says which.
 
 The recordings are in `recordings/`, which stays out of git, so keep a copy. The finished sound is public: use other people's voices only if they agree.
 
@@ -42,4 +44,4 @@ The renderer needs `ffmpeg` on the system. `.cache/` is not in git. It holds a P
 
 ## Credits
 
-Music by Kevin MacLeod (incompetech.com): "Local Forecast - Elevator", "Lobby Time", "Bossa Antigua". Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/. Cut down to telephone quality. Voices: Kokoro (Apache 2.0) and Piper anna, berta, imre (CC0).
+Music by Kevin MacLeod (incompetech.com): "Local Forecast - Elevator", "Lobby Time", "Bossa Antigua". Licensed under Creative Commons: By Attribution 4.0, https://creativecommons.org/licenses/by/4.0/. Cut down to telephone quality. Computer voices: Kokoro (Apache 2.0) and Piper anna, berta, imre (CC0). The other voices are recorded.

@@ -27,7 +27,7 @@ async function simulate({ hours = 1, seed = 1, caller = () => {}, at = [], load 
   const sleep = s => new Promise(done => { queue.push({ at: now + s, done }); });
   const played = [];
   const player = {
-    lang: 'en', wear: [], hushed: 0, musicOn: false,
+    lang: 'en', wear: [], hushed: 0, prepared: [], musicOn: false,
     play(clip) {
       assert.ok(!this.musicOn, `music under ${clip}`);
       played.push({ clip, now });
@@ -37,9 +37,9 @@ async function simulate({ hours = 1, seed = 1, caller = () => {}, at = [], load 
     music(on, wear) { this.musicOn = on; if (on) { this.wear.push([now, wear]); caller('♪', call, now); } },
     hush() { this.hushed++; },
     stop() { this.stopped = now; },
-    prepare: () => sleep(load),
+    prepare(clips, lang = this.lang) { this.prepared.push(...clips.map(c => `${lang}/${c}`)); return sleep(load); },
   };
-  const call = new Call({ script, player, clock: { now: () => now, sleep }, rng: seeded(seed) });
+  const call = new Call({ number: '5551234', script, player, clock: { now: () => now, sleep }, rng: seeded(seed) });
   for (const [s, act] of [...at, [hours * 3600, c => c.hangUp()]]) queue.push({ at: s, done: () => act(call) });
   const running = call.run().finally(() => { over = true; });
   while (!over) {
@@ -129,6 +129,7 @@ test('mute gets an answer', async () => {
 test('2 switches the whole call to Hungarian, and nothing English-only plays after that', async () => {
   const { clips, player } = await simulate({ hours: 6, caller: (clip, call) => { if (clip === 'lang') call.press('2'); } });
   assert.equal(player.lang, 'hu');
+  assert.ok(player.prepared.includes('hu/welcome'), 'or there is a silence after pressing 2');
   assert.deepEqual(clips.slice(2).filter(c => script.clips[c]?.only), []);
 });
 
@@ -189,6 +190,12 @@ test('hanging up at any moment stops at once and nothing plays after it', async 
 test('emergency and other short numbers never connect', () => {
   for (const n of ['112', '104', '105', '107', '911', '999', '1830', '+36112', '+36 107', '116117', '1 1 2', '116123', '+36 116 111', '06112', '0036112', '+1911', '+44 999']) assert.ok(isEmergency(n), n);
   for (const n of ['+36 30 123 4567', '06301234567', '5551234', '*#06#123456']) assert.ok(!isEmergency(n), n);
+  assert.throws(() => new Call({ number: '112', script }), /never connect/);
+});
+
+test('the sound was rendered after the last change to script.json', () => {
+  const { music, wear, voices, numbers, clips } = script;
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../audio/made-from.json', import.meta.url))), { music, wear, voices, numbers, clips }, 'run tools/render.py');
 });
 
 test('every clip is used somewhere', () => {
