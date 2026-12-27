@@ -17,7 +17,7 @@
   },
   "martin": {
    "en": [ "bm_george", 1, 1 ],
-   "hu": [ "imre", 1, 1.06 ]
+   "hu": [ "imre", 1.08, 1.15 ]
   },
   "carol": {
    "en": [ "bf_alice", 1.05, 1 ],
@@ -46,7 +46,12 @@
   "caller": {
    "en": [ "am_onyx", 0.95, 1 ],
    "hu": [ "imre", 0.92, 0.83 ]
-  }
+  },
+  "nora": { "en": [ "af_heart", 1.05, 1 ], "hu": [ "berta", 1.1, 1.12 ] },
+  "nora2": { "en": [ "af_heart", 1.05, 0.94 ], "hu": [ "berta", 1.1, 1.04 ] },
+  "joe": { "en": [ "am_puck", 1, 1 ], "hu": [ "imre", 1.04, 1.02 ] },
+  "records": { "en": [ "af_bella", 0.95, 0.95 ], "hu": [ "anna", 0.94, 0.88 ] },
+  "incidents": { "en": [ "am_michael", 0.92, 0.95 ], "hu": [ "imre", 0.9, 0.86 ] }
  },
  "numbers": {
   "en": [ "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "twenty-one", "twenty-two", "twenty-three", "twenty-four", "twenty-five", "twenty-six", "twenty-seven", "twenty-eight", "twenty-nine", "thirty" ],
@@ -720,6 +725,393 @@
    "parts": [
     { "voice": "robot", "en": "Please do not press buttons during the music. The band can hear it.", "hu": "Kérjük, zene közben ne nyomkodja a gombokat. A zenekar is hallja." }
    ]
+  },
+  "nora-1-ask": {
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "Hello, I'm Nora, the new virtual assistant. You don't have to press anything with me. Just talk.", "hu": "Jó napot, Nóra vagyok, az új virtuális asszisztens. Nálam nem kell gombokat nyomkodnia. Csak beszéljen." },
+    { "gap": 0.5 },
+    { "voice": "nora", "en": "In your own words, what has happened?", "hu": "Mondja el a saját szavaival, mi történt." },
+    { "gap": 5 },
+    { "voice": "nora", "en": "Thank you. You said, there is a goat in the lift. If that is right, press 1. If not, press 2.", "hu": "Köszönöm. Ön azt mondta, hogy egy kecske van a liftben. Ha ez így van, nyomja meg az egyest. Ha nem, a kettest." }
+   ]
+  },
+  "nora-1-yes": {
+   "parts": [
+    { "voice": "nora", "en": "Thank you. Is it going up, or down? For up, press 1. For down, press 2.", "hu": "Köszönöm. Felfelé megy, vagy lefelé? Ha felfelé, nyomja meg az egyest. Ha lefelé, a kettest." }
+   ]
+  },
+  "nora-1-way": {
+   "parts": [
+    { "voice": "nora", "en": "I've written that down. It can't hear us talking about it, can it?", "hu": "Felírtam. Ő ugye nem hallja, hogy róla beszélünk?" },
+    { "gap": 3 },
+    { "voice": "nora", "en": "Good.", "hu": "Jó." }
+   ]
+  },
+  "nora-1-no": {
+   "parts": [
+    { "voice": "nora", "en": "Sorry. Then please say it once more, slowly.", "hu": "Elnézést. Akkor kérem, mondja el még egyszer, lassan." },
+    { "gap": 4.5 },
+    { "voice": "nora", "en": "Thank you. Two goats.", "hu": "Köszönöm. Két kecske." }
+   ]
+  },
+  "nora-1-quiet": {
+   "parts": [
+    { "voice": "nora", "en": "You would rather not say it in front of the goat. I understand.", "hu": "Értem. A kecske előtt nem szívesen mondja." }
+   ]
+  },
+  "nora-2-ask": {
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "It's Nora again. I need a few more details about the goat.", "hu": "Ismét Nóra vagyok. Szükségem lenne még néhány adatra a kecskéről." },
+    { "gap": 0.5 },
+    { "voice": "nora", "en": "How old is the goat? Please type its age in years, and then press hash.", "hu": "Hány éves a kecske? Kérem, írja be a korát, majd nyomja meg a kettőskeresztet." }
+   ]
+  },
+  "nora-2-age": {
+   "parts": [
+    { "voice": "nora", "en": "Thank you. That is a good age for a goat.", "hu": "Köszönöm. Szép kor egy kecskének." },
+    { "gap": 0.7 }
+   ]
+  },
+  "nora-2-age-silent": {
+   "parts": [
+    { "voice": "nora", "en": "You can ask it. I'll wait.", "hu": "Kérdezze meg tőle. Megvárom." },
+    { "gap": 4.5 },
+    { "voice": "nora", "en": "It doesn't know either. That's all right.", "hu": "Ő sem tudja. Nem baj." },
+    { "gap": 0.7 }
+   ]
+  },
+  "nora-2-how": {
+   "parts": [
+    { "voice": "nora", "en": "Did it walk in by itself, or was it already there when the lift was installed? If it walked in, press 1. If it came with the lift, press 2.", "hu": "Magától ment be, vagy már a beszereléskor is bent volt? Ha magától ment be, nyomja meg az egyest. Ha a lifttel együtt érkezett, a kettest." }
+   ]
+  },
+  "nora-2-walked": {
+   "parts": [
+    { "voice": "nora", "en": "Then it knows where it is going.", "hu": "Akkor tudja, hova megy." },
+    { "gap": 0.7 }
+   ]
+  },
+  "nora-2-fitted": {
+   "parts": [
+    { "voice": "nora", "en": "Then it is still under warranty.", "hu": "Akkor még garanciális." },
+    { "gap": 0.7 }
+   ]
+  },
+  "nora-2-end": {
+   "parts": [
+    { "voice": "nora", "en": "Thank you. I now have everything I need about the goat. I have nothing about you.", "hu": "Köszönöm. A kecskéről most már mindent tudok. Önről semmit." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
+  },
+  "goat-man": {
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.7 },
+    { "voice": "joe", "en": "Hello. I'm the one who's coming for the goat.", "hu": "Jó napot. Én megyek a kecskéért." },
+    { "gap": 2 },
+    { "voice": "joe", "en": "Is it a calm one? The last one pressed the alarm.", "hu": "Nyugodt állat? Mert a múltkori megnyomta a vészhívót." },
+    { "gap": 4 },
+    { "voice": "joe", "en": "What do you mean, what goat?", "hu": "Hogyhogy milyen kecske?" },
+    { "gap": 3.5 },
+    { "voice": "joe", "en": "It says here, one goat, stuck, very upset, has been on hold for ages.", "hu": "Ide az van írva: egy darab kecske, beszorult, nagyon ideges, régóta tartja a vonalat." },
+    { "gap": 3 },
+    { "voice": "joe", "en": "That'll be you, then.", "hu": "Akkor az biztos Ön." },
+    { "gap": 1.8 },
+    { "sfx": "bleat" },
+    { "gap": 0.8 },
+    { "voice": "joe", "en": "Don't mind that. That's another goat. That one's been repaired.", "hu": "Ne törődjön vele. Az egy másik kecske. Az már meg van javítva." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
+  },
+  "handover": {
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "Hello, I'm Nora, the virtual assistant. This one is too difficult for me. I'll put you through to a colleague with more experience.", "hu": "Jó napot, Nóra vagyok, a virtuális asszisztens. Ez nekem túl bonyolult. Kapcsolom egy tapasztaltabb kollégámat." },
+    { "gap": 0.3 },
+    { "sfx": "click" },
+    { "gap": 0.3 },
+    { "sfx": "ring" },
+    { "sfx": "click" },
+    { "gap": 0.5 },
+    { "voice": "nora2", "en": "Hello, I'm Nora, the virtual assistant.", "hu": "Jó napot, Nóra vagyok, a virtuális asszisztens." },
+    { "gap": 0.5 },
+    { "voice": "nora", "en": "Hello, Nora. This is Nora.", "hu": "Szia, Nóra. Itt Nóra." },
+    { "gap": 0.4 },
+    { "voice": "nora2", "en": "What a lovely name. How can I help you?", "hu": "De szép név. Miben segíthetek?" },
+    { "gap": 0.5 },
+    { "voice": "nora", "en": "I was going to ask you that.", "hu": "Ezt én akartam kérdezni." },
+    { "gap": 0.5 },
+    { "voice": "nora2", "en": "You go first.", "hu": "Csak utánad." },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "How can I help you?", "hu": "Miben segíthetek?" },
+    { "gap": 0.5 },
+    { "voice": "nora2", "en": "I have everything I need, thank you. Can I help you with anything else?", "hu": "Köszönöm, nekem mindenem megvan. Segíthetek még valamiben?" },
+    { "gap": 0.5 },
+    { "voice": "nora", "en": "No. You've been a great help.", "hu": "Nem. Nagyon sokat segítettél." },
+    { "gap": 2.2 },
+    { "voice": "nora2", "en": "There's somebody breathing on this line.", "hu": "Valaki szuszog a vonalban." },
+    { "gap": 0.8 },
+    { "voice": "nora", "en": "They all do that.", "hu": "Azt mindegyik csinálja." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
+  },
+  "proof-ask": {
+   "parts": [
+    { "voice": "nora", "en": "This is Nora. Before I put you through to a person, I have to check that you are one.", "hu": "Itt Nóra. Mielőtt emberhez kapcsolom, ellenőriznem kell, hogy Ön is az." },
+    { "gap": 0.5 },
+    { "voice": "nora", "en": "You will hear three sounds. Which one is the stairs?", "hu": "Három hangot fog hallani. Melyik a lépcső?" },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "One.", "hu": "Egy." },
+    { "gap": 0.3 },
+    { "sfx": "ding" },
+    { "gap": 0.3 },
+    { "voice": "nora", "en": "Two.", "hu": "Kettő." },
+    { "sfx": "steps" },
+    { "voice": "nora", "en": "Three.", "hu": "Három." },
+    { "gap": 0.3 },
+    { "sfx": "click" },
+    { "gap": 0.8 },
+    { "voice": "nora", "en": "Please press the right number.", "hu": "Kérem, nyomja meg a megfelelő számot." }
+   ]
+  },
+  "proof-right": {
+   "parts": [
+    { "voice": "nora", "en": "Correct. Unfortunately all the robots got that one too.", "hu": "Helyes. Sajnos ezt az összes robot is eltalálta." }
+   ]
+  },
+  "proof-wrong": {
+   "parts": [
+    { "voice": "nora", "en": "That was not the stairs. People do make mistakes. I'll put down, possibly a person.", "hu": "Az nem a lépcső volt. Tévedni emberi dolog. Azt írom be, hogy talán ember." }
+   ]
+  },
+  "proof-silent": {
+   "parts": [
+    { "voice": "nora", "en": "You are not sure. That is very human. I'll put you through.", "hu": "Nem biztos benne. Ez nagyon emberi. Kapcsolom." },
+    { "gap": 0.4 },
+    { "sfx": "click" },
+    { "gap": 1.6 },
+    { "voice": "nora", "en": "Hello, I'm Nora, the virtual assistant.", "hu": "Jó napot, Nóra vagyok, a virtuális asszisztens." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
+  },
+  "calm-ask": {
+   "parts": [
+    { "voice": "nora", "en": "This is Nora. To help you better, I need to know how you feel. If you are calm, press 1. If you are not calm, press 1 harder.", "hu": "Itt Nóra. Hogy jobban segíthessek, tudnom kell, hogy érzi magát. Ha nyugodt, nyomja meg az egyest. Ha nem nyugodt, nyomja meg erősebben." }
+   ]
+  },
+  "calm-hard": {
+   "parts": [
+    { "voice": "nora", "en": "Oh. That was quite hard. I'll give you a moment.", "hu": "Ó. Ez elég erős volt. Hagyok Önnek egy kis időt." },
+    { "gap": 4.5 },
+    { "voice": "nora", "en": "There. Much softer.", "hu": "Na. Így már sokkal gyengédebb." }
+   ]
+  },
+  "calm-silent": {
+   "parts": [
+    { "voice": "nora", "en": "So calm that you did not even press it. I envy you.", "hu": "Annyira nyugodt, hogy meg sem nyomta. Irigylem." }
+   ]
+  },
+  "calm-other": {
+   "parts": [
+    { "voice": "nora", "en": "That was not the 1. I'll put down, upset, and missed.", "hu": "Ez nem az egyes volt. Azt írom be: ideges, és mellényúlt." }
+   ]
+  },
+  "summary-ask": {
+   "parts": [
+    { "voice": "nora", "en": "This is Nora. I have been taking notes, and I have made a summary of your call.", "hu": "Itt Nóra. Végig jegyzeteltem, és összefoglaltam a hívását." },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "The caller rang. The caller waited. The caller was asked to wait, and did.", "hu": "A hívó telefonált. A hívó várt. A hívót megkértük, hogy várjon, és ő várt." },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "Next steps. The caller waits.", "hu": "További teendők. A hívó vár." },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "To approve the summary, press 1. To add something, press 2.", "hu": "Ha elfogadja az összefoglalót, nyomja meg az egyest. Ha hozzátenne valamit, a kettest." }
+   ]
+  },
+  "summary-yes": {
+   "parts": [
+    { "voice": "nora", "en": "Thank you. I have sent it to everybody in the queue. They liked the middle.", "hu": "Köszönöm. Elküldtem mindenkinek, aki a sorban áll. A közepe tetszett nekik." }
+   ]
+  },
+  "summary-add": {
+   "parts": [
+    { "voice": "nora", "en": "Go ahead. I'm writing.", "hu": "Mondja, írom." },
+    { "gap": 5.5 },
+    { "voice": "nora", "en": "Thank you. I have added, long silence.", "hu": "Köszönöm. Hozzáírtam: hosszú csend." }
+   ]
+  },
+  "summary-silent": {
+   "parts": [
+    { "voice": "nora", "en": "The caller had nothing to add. I'll add that.", "hu": "A hívónak nincs hozzáfűznivalója. Ezt hozzáfűzöm." }
+   ]
+  },
+  "interpreter": {
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "This is Nora. I have an engineer on the line for you. He uses a lot of technical language, so I'll interpret.", "hu": "Itt Nóra. Van a vonalban egy szerelő. Elég szakmai nyelven beszél, ezért majd tolmácsolok." },
+    { "gap": 0.8 },
+    { "voice": "joe", "en": "Afternoon. What's the lift doing?", "hu": "Jó napot. Mit csinál a lift?" },
+    { "gap": 0.8 },
+    { "voice": "nora", "en": "He is asking what you are doing.", "hu": "Azt kérdezi, mit csinál Ön." },
+    { "gap": 4 },
+    { "voice": "nora", "en": "Nothing, apparently.", "hu": "Úgy tűnik, semmit." },
+    { "gap": 0.8 },
+    { "voice": "joe", "en": "Right. Then it's the door contact. That's five minutes' work. I'm in the building now, I can come straight up. They only have to say yes.", "hu": "Értem. Akkor az ajtókontakt lesz az. Az öt perc munka. Itt vagyok a házban, azonnal fel is megyek. Csak annyit mondjon, hogy igen." },
+    { "gap": 1.2 },
+    { "voice": "nora", "en": "He says no.", "hu": "Azt mondja, hogy nem." },
+    { "gap": 3.5 },
+    { "voice": "nora", "en": "They say thank you, but there's no need.", "hu": "Azt mondja, köszöni, de nem szükséges." },
+    { "gap": 1 },
+    { "voice": "joe", "en": "Fair enough.", "hu": "Ahogy gondolja." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
+  },
+  "training": {
+   "parts": [
+    { "voice": "nora", "en": "This is Nora. This call may be used to train me. We have got to that part now. Please say the word, lift.", "hu": "Itt Nóra. Ezt a hívást az én betanításomhoz is felhasználhatjuk. Most jön az a rész. Kérem, mondja ki azt a szót, hogy lift." },
+    { "gap": 3 },
+    { "voice": "nora", "en": "And again, but as if it isn't coming.", "hu": "Még egyszer, de úgy, mintha nem jönne." },
+    { "gap": 3.5 },
+    { "voice": "nora", "en": "Very convincing.", "hu": "Nagyon meggyőző." },
+    { "gap": 0.8 },
+    { "voice": "nora", "en": "And now as if it has arrived.", "hu": "És most úgy, mintha megjött volna." },
+    { "gap": 4 },
+    { "voice": "nora", "en": "No. I can hear that this has never happened to you.", "hu": "Nem. Hallatszik, hogy ilyet Ön még nem élt át." }
+   ]
+  },
+  "together": {
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "This is Nora. I have your lift on the line. I thought the three of us could talk about it.", "hu": "Itt Nóra. Itt van a vonalban az Ön liftje. Gondoltam, beszéljük meg hármasban." },
+    { "gap": 0.6 },
+    { "voice": "nora", "en": "Lift, would you like to start?", "hu": "Lift, szeretné Ön kezdeni?" },
+    { "gap": 1.2 },
+    { "sfx": "ding" },
+    { "voice": "lift", "en": "Doors opening.", "hu": "Az ajtók nyílnak." },
+    { "gap": 0.5 },
+    { "voice": "nora", "en": "Thank you for opening up.", "hu": "Köszönöm, hogy megnyílt." },
+    { "gap": 1 },
+    { "voice": "nora", "en": "When the caller presses your button, how does that make you feel?", "hu": "Amikor a hívó megnyomja a gombját, Ön mit érez?" },
+    { "gap": 1.4 },
+    { "voice": "lift", "en": "Overloaded.", "hu": "Túlterhelés." },
+    { "gap": 1 },
+    { "voice": "nora", "en": "Did you hear that, caller?", "hu": "Hallotta ezt, kedves hívó?" },
+    { "gap": 4 },
+    { "sfx": "ding" },
+    { "voice": "lift", "en": "Doors closing.", "hu": "Az ajtók záródnak." },
+    { "gap": 1 },
+    { "voice": "nora", "en": "Now it has shut itself off again. You could have said something.", "hu": "Na, most megint bezárkózott. Ön is mondhatott volna valamit." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
+  },
+  "appointment-ask": {
+   "parts": [
+    { "voice": "nora", "en": "This is Nora. I can book an engineer for you. He can come between eight in the morning and Thursday. If that suits you, press 1. If not, press 2.", "hu": "Itt Nóra. Időpontot is tudok adni. A szerelő reggel nyolc és csütörtök között tud menni. Ha ez megfelel, nyomja meg az egyest. Ha nem, a kettest." }
+   ]
+  },
+  "appointment-yes": {
+   "parts": [
+    { "voice": "nora", "en": "That is booked. Please be at home, and also in the lift.", "hu": "Rendben, beírtam. Kérem, legyen otthon, és a liftben is." }
+   ]
+  },
+  "appointment-no": {
+   "parts": [
+    { "voice": "nora", "en": "Then I still have last Tuesday.", "hu": "Akkor még a múlt kedd szabad." },
+    { "gap": 2 },
+    { "voice": "nora", "en": "He came. You were not in.", "hu": "Járt is ott. Ön nem volt otthon." }
+   ]
+  },
+  "appointment-silent": {
+   "parts": [
+    { "voice": "nora", "en": "You are looking in your diary. So is he. This may take until Thursday.", "hu": "Ön a naptárát nézi. Ő is. Ez eltarthat csütörtökig." }
+   ]
+  },
+  "records-1-ask": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "records", "en": "Good afternoon, Records. Your form is nearly empty, so I've got some questions. I can't hear you very well, so please use the keys.", "hu": "Jó napot, nyilvántartás. Az Ön űrlapja majdnem üres, úgyhogy lenne pár kérdésem. Rosszul hallom, ezért kérem, a gombokkal válaszoljon." },
+    { "gap": 0.5 },
+    { "voice": "records", "en": "How many buttons are there in your lift? Type it in, and then press hash.", "hu": "Hány gomb van a liftben? Írja be, majd nyomja meg a kettőskeresztet." }
+   ]
+  },
+  "records-1-pressed": {
+   "bed": "office",
+   "parts": [
+    { "voice": "records", "en": "And how many of those have you pressed?", "hu": "És ezek közül hányat nyomott meg?" }
+   ]
+  },
+  "records-1-more": {
+   "bed": "office",
+   "parts": [
+    { "voice": "records", "en": "I've got one more than that.", "hu": "Nálam eggyel több van." },
+    { "gap": 1.2 },
+    { "voice": "records", "en": "Then I can't put down that it's broken. Find that one first, and press it. I'll put you back in the queue.", "hu": "Akkor nem írhatom be, hogy elromlott. Előbb keresse meg azt az egyet, és nyomja meg. Visszateszem a sorba." },
+    { "gap": 0.3 },
+    { "sfx": "click" }
+   ]
+  },
+  "records-1-silent": {
+   "bed": "office",
+   "parts": [
+    { "voice": "records", "en": "You can't see them from there. I'll put down, dark.", "hu": "Onnan nem látja. Azt írom be, hogy sötét van." },
+    { "gap": 0.3 },
+    { "sfx": "click" }
+   ]
+  },
+  "records-2": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "records", "en": "It's Records again. There's only one box left on your form. Any other remarks?", "hu": "Megint a nyilvántartás. Már csak egy mező üres. Egyéb megjegyzés?" },
+    { "gap": 5.5 },
+    { "voice": "records", "en": "That won't fit.", "hu": "Ez nem fér bele." },
+    { "gap": 1 },
+    { "voice": "records", "en": "It's a very small box. Have you got a shorter one?", "hu": "Nagyon kicsi ez a mező. Rövidebb nincs?" },
+    { "gap": 4.5 },
+    { "voice": "records", "en": "No. Then I'll put, no.", "hu": "Nincs. Akkor beírom, hogy nincs." },
+    { "gap": 1 },
+    { "sfx": "typing" },
+    { "voice": "records", "en": "Only the first letter went in.", "hu": "Csak az első betű fért bele." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
+  },
+  "incidents-1": {
+   "bed": "office",
+   "parts": [
+    { "sfx": "click" },
+    { "gap": 0.6 },
+    { "voice": "incidents", "en": "Good afternoon, Incidents. You were the last person to see this lift working.", "hu": "Jó napot, kárrendezés. Ön látta utoljára működni a liftet." },
+    { "gap": 2.5 },
+    { "voice": "incidents", "en": "Was there anybody in it with you?", "hu": "Volt Önnel még valaki a liftben?" },
+    { "gap": 3.5 },
+    { "voice": "incidents", "en": "In the mirror. I see. Can you describe them?", "hu": "A tükörben. Értem. Le tudná írni az illetőt?" },
+    { "gap": 5 },
+    { "voice": "incidents", "en": "That's strange. That's exactly how they described you.", "hu": "Érdekes. Ő pontosan ugyanígy írta le Önt." },
+    { "gap": 2 },
+    { "voice": "incidents", "en": "And which of you rang us?", "hu": "És kettejük közül melyik telefonált?" },
+    { "gap": 4 },
+    { "voice": "incidents", "en": "They said that too.", "hu": "Ő is ezt mondta." },
+    { "gap": 1.5 },
+    { "voice": "incidents", "en": "Please don't leave the building. Either of you.", "hu": "Kérem, ne hagyják el az épületet. Egyikük se." },
+    { "gap": 0.4 },
+    { "sfx": "click" }
+   ]
   }
  },
  "opening": [
@@ -1256,6 +1648,285 @@
     { "play": "pickup" },
     { "gap": 2 },
     { "play": "connect-tail" }
+   ]
+  },
+  {
+   "id": "nora-1",
+   "kind": "ai",
+   "weight": 25,
+   "minAt": 45,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "nora-1-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "1": [
+       { "play": "nora-1-yes" },
+       {
+        "ask": { "n": 1, "wait": 7 },
+        "on": {
+         "silent": [
+          { "play": "nora-1-quiet" }
+         ],
+         "else": [
+          { "play": "nora-1-way" }
+         ]
+        }
+       }
+      ],
+      "silent": [
+       { "play": "nora-1-quiet" }
+      ],
+      "else": [
+       { "play": "nora-1-no" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "nora-2",
+   "kind": "ai",
+   "weight": 25,
+   "minAt": 240,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "nora-2-ask" },
+    {
+     "ask": { "n": 3, "wait": 8 },
+     "on": {
+      "silent": [
+       { "play": "nora-2-age-silent" }
+      ],
+      "else": [
+       { "play": "nora-2-age" }
+      ]
+     }
+    },
+    { "play": "nora-2-how" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "2": [
+       { "play": "nora-2-fitted" }
+      ],
+      "silent": [],
+      "else": [
+       { "play": "nora-2-walked" }
+      ]
+     }
+    },
+    { "play": "nora-2-end" }
+   ]
+  },
+  {
+   "id": "handover",
+   "kind": "ai",
+   "weight": 4,
+   "minAt": 200,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "handover" }
+   ]
+  },
+  {
+   "id": "proof",
+   "kind": "ai",
+   "weight": 4,
+   "minAt": 260,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "proof-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "2": [
+       { "play": "proof-right" }
+      ],
+      "silent": [
+       { "play": "proof-silent" }
+      ],
+      "else": [
+       { "play": "proof-wrong" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "calm",
+   "kind": "ai",
+   "weight": 3,
+   "minAt": 150,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "calm-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "1": [
+       { "play": "calm-hard" }
+      ],
+      "silent": [
+       { "play": "calm-silent" }
+      ],
+      "else": [
+       { "play": "calm-other" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "summary",
+   "kind": "ai",
+   "weight": 3,
+   "minAt": 450,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "summary-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "2": [
+       { "play": "summary-add" }
+      ],
+      "silent": [
+       { "play": "summary-silent" }
+      ],
+      "else": [
+       { "play": "summary-yes" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "interpreter",
+   "kind": "ai",
+   "weight": 4,
+   "minAt": 360,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "interpreter" }
+   ]
+  },
+  {
+   "id": "training",
+   "kind": "ai",
+   "weight": 3,
+   "minAt": 500,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "training" }
+   ]
+  },
+  {
+   "id": "together",
+   "kind": "ai",
+   "weight": 4,
+   "minAt": 380,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "together" }
+   ]
+  },
+  {
+   "id": "appointment",
+   "kind": "ai",
+   "weight": 3,
+   "minAt": 170,
+   "cooldown": 2100,
+   "needs": "nora-1",
+   "steps": [
+    { "play": "appointment-ask" },
+    {
+     "ask": { "n": 1, "wait": 7 },
+     "on": {
+      "1": [
+       { "play": "appointment-yes" }
+      ],
+      "silent": [
+       { "play": "appointment-silent" }
+      ],
+      "else": [
+       { "play": "appointment-no" }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "goat-man",
+   "kind": "person",
+   "weight": 30,
+   "minAt": 420,
+   "cooldown": 2100,
+   "needs": "nora-2",
+   "steps": [
+    { "play": "goat-man" }
+   ]
+  },
+  {
+   "id": "records-1",
+   "kind": "person",
+   "weight": 4,
+   "minAt": 130,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "records-1-ask" },
+    {
+     "ask": { "n": 3, "wait": 8 },
+     "on": {
+      "silent": [
+       { "play": "records-1-silent" }
+      ],
+      "else": [
+       { "play": "records-1-pressed" },
+       {
+        "ask": { "n": 3, "wait": 8 },
+        "on": {
+         "silent": [
+          { "play": "records-1-more" }
+         ],
+         "else": [
+          { "play": "records-1-more" }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "records-2",
+   "kind": "person",
+   "weight": 4,
+   "minAt": 480,
+   "cooldown": 2100,
+   "needs": "records-1",
+   "steps": [
+    { "play": "records-2" }
+   ]
+  },
+  {
+   "id": "incidents-1",
+   "kind": "person",
+   "weight": 4,
+   "minAt": 290,
+   "cooldown": 2100,
+   "steps": [
+    { "play": "incidents-1" }
    ]
   }
  ],

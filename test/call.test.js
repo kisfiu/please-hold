@@ -107,6 +107,20 @@ test('menu: 9 reads it again, 4 asks for a floor, nothing is respected', async (
   assert.ok(clips.includes('menu-silent'));
 });
 
+test('a caller who presses anything, or nothing, gets to hear every clip', async () => {
+  const heard = new Set();
+  for (const seed of [1, 2, 3]) {
+    const random = seeded(seed + 100);
+    const caller = (clip, call) => {
+      if (!/-(ask|yes|list|inside|how|pressed)$/.test(clip) || random() < 0.3) return;
+      for (let n = 1 + Math.floor(random() * 3); n--;) call.press('123456789#'[Math.floor(random() * 10)]);
+    };
+    for (const clip of (await simulate({ hours: 24, seed, caller })).clips) heard.add(clip);
+  }
+  const missed = script.scenes.flatMap(s => clipsOf(s.steps)).filter(c => !heard.has(c) && c !== 'ref-right');
+  assert.deepEqual(missed, []);
+});
+
 test('mute gets an answer', async () => {
   const { clips } = await simulate({ caller: (clip, call) => { if (clip === 'welcome') call.notice('mute'); } });
   assert.equal(clips[clips.indexOf('welcome') + 1], 'react-mute');
@@ -121,7 +135,7 @@ test('2 switches the whole call to Hungarian, and nothing English-only plays aft
 test('a story goes in order: part 2 never before part 1', async () => {
   for (let seed = 1; seed < 20; seed++) {
     const { clips } = await simulate({ hours: 3, seed });
-    for (const [a, b] of [['martin-1', 'martin-2'], ['martin-2', 'martin-3'], ['carol-1', 'carol-2'], ['dinner-1', 'dinner-2']]) {
+    for (const [a, b] of [['martin-1', 'martin-2'], ['martin-2', 'martin-3'], ['carol-1', 'carol-2'], ['dinner-1', 'dinner-2'], ['nora-1-ask', 'nora-2-ask'], ['nora-1-ask', 'handover'], ['nora-2-ask', 'goat-man'], ['records-1-ask', 'records-2']]) {
       if (clips.includes(b)) assert.ok(clips.includes(a) && clips.indexOf(a) < clips.indexOf(b), `${a} before ${b}, seed ${seed}`);
     }
   }

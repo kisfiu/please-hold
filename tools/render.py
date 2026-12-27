@@ -19,7 +19,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
 SR = 24000
-ROBOTS = {"robot", "lift"}
+ROBOTS = {"robot", "lift", "nora", "nora2"}
 SCRIPT = json.loads((ROOT / "script.json").read_text())
 
 
@@ -128,6 +128,14 @@ def sfx(name):
         return scatter(key_tap, 2.6, 7, 11)
     if name == "steps":
         return np.concatenate([silence(0.4), footsteps(5), silence(0.3)])
+    if name == "bleat":  # a goat: a buzzing voice that shakes, through a mouth shaped like "eh"
+        s = t(1.1)
+        shake = np.sin(2 * np.pi * 8.5 * s)
+        buzz = 2 * (np.cumsum(330 * (1 + 0.05 * shake - 0.12 * s)) / SR % 1) - 1
+        spec, f = np.fft.rfft(buzz + rng.normal(size=len(s)) * 0.15), np.fft.rfftfreq(len(s), 1 / SR)
+        mouth = sum(a / (1 + ((f - hz) / 130) ** 2) for hz, a in ((620, 1), (1750, 0.7), (2600, 0.35)))
+        x = np.fft.irfft(spec * mouth, len(s)) * (0.65 + 0.35 * shake) * np.minimum(1, np.minimum(s / 0.06, (1.1 - s) / 0.25))
+        return x / np.abs(x).max() * 0.35
     if name == "busy":  # European engaged tone
         return np.concatenate([tone([425], 0.4), silence(0.4)] * 4) * 0.12
     raise KeyError(name)
