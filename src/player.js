@@ -26,13 +26,14 @@ export class Player {
   /** Must run inside the tap on the call button: phones allow sound only from there. */
   unlock() {
     this.#live = true;
-    this.#nextTrack(0);
+    // The ring unlocks the music too: a whole track now would hold up the first words on a slow connection.
+    this.#music.src = this.#voice.src = `audio/${this.lang}/ring.mp3`;
+    this.#wear = null; // no track yet, see cue
     this.#music.muted = true;
     this.#music.play().catch(() => {}).then(() => {
       if (this.#playing !== this.#music) this.#music.pause();
       this.#music.muted = false;
     });
-    this.#voice.src = `audio/${this.lang}/ring.mp3`;
     this.#voice.play().catch(() => {});
   }
 
@@ -78,6 +79,9 @@ export class Player {
     this.#playing = this.#music;
     this.#music.play().catch(() => {});
   }
+
+  /** Start fetching the first track, unless a hold already did. */
+  cue() { if (this.#live && this.#wear === null) this.#nextTrack(0); }
 
   #nextTrack(wear) {
     this.#wear = wear;

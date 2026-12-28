@@ -38,6 +38,7 @@ async function simulate({ hours = 1, seed = 1, caller = () => {}, at = [], load 
     hush() { this.hushed++; },
     stop() { this.stopped = now; },
     load: () => sleep(load),
+    cue() {},
     prepare(clips, lang = this.lang) { this.prepared.push(...clips.map(c => `${lang}/${c}`)); return sleep(load); },
   };
   const call = new Call({ number: '5551234', script, player, clock: { now: () => now, sleep }, rng: seeded(seed) });
@@ -122,21 +123,28 @@ test('a caller who presses anything, or nothing, gets to hear every clip', async
   assert.deepEqual(missed, []);
 });
 
-test('the ring is fetched alone, before the rest', async () => {
+test('the ring is fetched alone, then the opening, then Hungarian, then the music', async () => {
   const asked = [];
-  let arrive;
+  const arrive = {};
+  const wait = name => { asked.push(name); return new Promise(done => { arrive[name] = done; }); };
   const player = {
-    load: clip => { asked.push(clip); return new Promise(done => { arrive = done; }); },
-    prepare: () => { asked.push('the rest'); },
-    play: () => new Promise(() => {}),
+    load: wait,
+    prepare: (clips, lang = 'en') => wait(lang),
+    play: clip => new Promise(done => { arrive[`end of ${clip}`] = done; }),
+    cue: () => { asked.push('music'); },
     stop() {},
   };
-  const call = new Call({ number: '5551234', script, player, clock: {} });
+  const call = new Call({ number: '5551234', script, player, clock: { now: () => 0 } });
   const running = call.run();
-  for (const expected of [['ring'], ['ring', 'the rest']]) {
-    assert.deepEqual(asked, expected);
-    arrive();
+  for (const [name, expected] of [
+    ['ring', ['ring', 'en']],
+    ['end of ring', ['ring', 'en', 'hu']],
+    ['hu', ['ring', 'en', 'hu']],
+    ['en', ['ring', 'en', 'hu', 'music']],
+  ]) {
+    arrive[name]();
     await new Promise(setImmediate);
+    assert.deepEqual(asked, expected);
   }
   call.hangUp();
   await running;
