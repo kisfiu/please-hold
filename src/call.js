@@ -12,7 +12,7 @@ export const clipsOf = steps => steps.flatMap(s => [s.play ?? [], ...Object.valu
 /**
  * One phone call. It only ends when hangUp() is called.
  * number: what was dialled; an emergency number is refused here too, whatever the page does.
- * player: play, hush, music, prepare and stop, see player.js; clock: now() and sleep(s), both in seconds.
+ * player: load, play, hush, music, prepare and stop, see player.js; clock: now() and sleep(s), both in seconds.
  */
 export class Call {
   #keys = [];
@@ -34,11 +34,10 @@ export class Call {
 
   async run() {
     try {
-      if (!this.only) {
-        this.player.prepare(clipsOf(this.script.opening));
-        this.player.prepare(['welcome'], 'hu'); // in case the caller presses 2
-      }
+      // The ring comes alone, or a slow connection shares itself between it and everything after it.
+      if (!this.only) this.player.load('ring').then(() => this.player.prepare(clipsOf(this.script.opening)));
       await this.#play('ring');
+      if (!this.only) this.player.prepare(['welcome'], 'hu'); // in case the caller presses 2
       this.answeredAt = this.clock.now() - this.held;
       this.onAnswer();
       if (this.only) {

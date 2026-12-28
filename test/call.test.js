@@ -37,6 +37,7 @@ async function simulate({ hours = 1, seed = 1, caller = () => {}, at = [], load 
     music(on, wear) { this.musicOn = on; if (on) { this.wear.push([now, wear]); caller('♪', call, now); } },
     hush() { this.hushed++; },
     stop() { this.stopped = now; },
+    load: () => sleep(load),
     prepare(clips, lang = this.lang) { this.prepared.push(...clips.map(c => `${lang}/${c}`)); return sleep(load); },
   };
   const call = new Call({ number: '5551234', script, player, clock: { now: () => now, sleep }, rng: seeded(seed) });
@@ -119,6 +120,26 @@ test('a caller who presses anything, or nothing, gets to hear every clip', async
   }
   const missed = script.scenes.flatMap(s => clipsOf(s.steps)).filter(c => !heard.has(c) && c !== 'ref-right');
   assert.deepEqual(missed, []);
+});
+
+test('the ring is fetched alone, before the rest', async () => {
+  const asked = [];
+  let arrive;
+  const player = {
+    load: clip => { asked.push(clip); return new Promise(done => { arrive = done; }); },
+    prepare: () => { asked.push('the rest'); },
+    play: () => new Promise(() => {}),
+    stop() {},
+  };
+  const call = new Call({ number: '5551234', script, player, clock: {} });
+  const running = call.run();
+  for (const expected of [['ring'], ['ring', 'the rest']]) {
+    assert.deepEqual(asked, expected);
+    arrive();
+    await new Promise(setImmediate);
+  }
+  call.hangUp();
+  await running;
 });
 
 test('mute gets an answer', async () => {

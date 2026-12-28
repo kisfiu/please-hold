@@ -39,9 +39,10 @@ export class Player {
   set loud(on) { this.#voice.volume = this.#music.volume = on ? 1 : 0.6; } // iPhones ignore this
 
   /** Fetch clips early so there is no gap between them. The numbers come along: any scene may read them out. */
-  prepare(clips, lang = this.lang) { return Promise.all([...clips, ...NUMBERS].map(c => this.#file(c, lang))); }
+  prepare(clips, lang = this.lang) { return Promise.all([...clips, ...NUMBERS].map(c => this.load(c, lang))); }
 
-  #file(clip, lang = this.lang) {
+  /** Fetch one clip, once. */
+  load(clip, lang = this.lang) {
     const url = `audio/${lang}/${clip}.mp3`;
     if (!this.#files.has(url)) {
       this.#files.set(url, fetch(url, { signal: AbortSignal.timeout(10_000) })
@@ -54,7 +55,7 @@ export class Player {
 
   async play(clip) {
     const turn = ++this.#turn;
-    const src = await this.#file(clip);
+    const src = await this.load(clip);
     if (!this.#live || turn !== this.#turn) return; // hung up, or something newer plays by now
     const v = this.#playing = this.#voice;
     await new Promise(done => {
