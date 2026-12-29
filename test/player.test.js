@@ -78,6 +78,18 @@ test('hold music still sounds after its first load failed', async () => {
   assert.equal(music.paused, false);
 });
 
+test('no hold music is fetched before it is cued or needed, in any call', () => {
+  for (let call = 0; call < 2; call++) {
+    assert.match(music.src, /ring/);
+    if (call) player.cue(); else player.music(true);
+    assert.match(music.src, /music\/(one|two)\.mp3/);
+    player.stop();
+    player.cue(); // too late, the caller is gone
+    assert.equal(music.src, '');
+    player.unlock();
+  }
+});
+
 test('after hang-up there is nothing left to play', () => {
   player.music(true);
   player.stop();
