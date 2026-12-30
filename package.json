@@ -2,5 +2,5 @@
   "name": "please-hold",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test 'test/*.test.js' 'phone/*.test.js'", "start": "python3 -m http.server 5086" }
+  "scripts": { "test": "node --test 'test/*.test.js' 'phone/*.test.js'", "start": "python3 -m http.server 5090" }
 }

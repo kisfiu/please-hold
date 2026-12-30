@@ -5,7 +5,7 @@ A joke page that looks like a phone. Dial a number and you reach Half Landing Li
 ## Run
 
 ```bash
-npm start      # http://localhost:5086
+npm start      # http://localhost:5090
 npm test
 ```
 
